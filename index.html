@@ -562,6 +562,54 @@ input[type=range]{width:100%;height:6px;border-radius:4px;accent-color:var(--g);
 .vchg .vn{flex:1;font-size:11.5px;font-weight:700;color:var(--k);}
 .vchg .vv{font-size:11.5px;font-weight:800;color:var(--k);}
 .vchg .vd{font-size:10px;font-weight:800;width:74px;text-align:right;flex-shrink:0;}
+/* ── Ronda 09/09 · "VER → SELECCIONAR → ENTENDER → PROFUNDIZAR": tarjeta de nivel, acordeón y trazabilidad ── */
+.lvl{display:flex;align-items:center;gap:13px;margin:0 14px 10px;padding:16px 15px;border-radius:22px;border:2px solid;cursor:pointer;font-family:var(--fn);text-align:left;box-shadow:var(--shadow);background:var(--w);}
+.lvl .lv-dot{width:14px;height:14px;border-radius:50%;flex-shrink:0;}
+.lvl .lv-tx{flex:1;min-width:0;}
+.lvl .lv-w{display:block;font-size:17px;font-weight:800;letter-spacing:-.3px;line-height:1.1;}
+.lvl .lv-s{display:block;font-size:11px;color:var(--gr);margin-top:4px;line-height:1.4;}
+.lvl .lv-p{font-size:26px;font-weight:800;letter-spacing:-.8px;line-height:1;flex-shrink:0;}
+.lvl .lv-ar{font-size:20px;color:#C8D0D8;flex-shrink:0;}
+/* acordeón progresivo: cada nivel de información aparece solo cuando el usuario lo pide */
+.acc{margin:0 14px 9px;border-radius:16px;border:1px solid var(--lg);background:var(--w);box-shadow:var(--shadow);overflow:hidden;}
+.acc-h{display:flex;align-items:center;gap:10px;width:100%;background:var(--w);border:none;padding:13px 14px;cursor:pointer;font-family:var(--fn);text-align:left;}
+.acc-h .ah-q{flex:1;font-size:13px;font-weight:800;color:var(--k);letter-spacing:-.1px;}
+.acc-h .ah-s{font-size:10.5px;color:var(--gr);margin-top:2px;font-weight:600;}
+.acc-h .ah-ar{font-size:18px;color:#C8D0D8;transition:transform .2s var(--ease);flex-shrink:0;}
+.acc.open .acc-h .ah-ar{transform:rotate(90deg);}
+.acc.open .acc-h{border-bottom:1px solid var(--lg);background:var(--bg);}
+.acc-b{display:none;padding:12px 14px 13px;}
+.acc.open .acc-b{display:block;animation:fi .22s var(--ease);}
+/* número trazable: todo resultado se puede seleccionar y preguntar "¿cómo se obtuvo?" */
+.tz{cursor:pointer;border-bottom:1.5px dotted currentColor;text-decoration:none;padding-bottom:1px;}
+.tz:active{opacity:.6;}
+.tzbtn{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:var(--gd);background:var(--gl);border:1px solid var(--gb);border-radius:20px;padding:4px 10px;cursor:pointer;font-family:var(--fn);}
+/* filtro compacto: una línea; se despliega al tocar */
+.fline{display:flex;align-items:center;gap:8px;margin:8px 14px 4px;width:auto;background:var(--bg);border:1px solid var(--lg);border-radius:12px;padding:8px 11px;cursor:pointer;font-family:var(--fn);text-align:left;}
+.fline .fl-t{flex:1;font-size:10.5px;font-weight:700;color:var(--k);line-height:1.4;}
+.fline .fl-e{font-size:9.5px;font-weight:800;color:var(--gd);flex-shrink:0;}
+.fwrap{display:none;}
+.fwrap.open{display:block;animation:fi .2s var(--ease);}
+/* fila seleccionable (sector-turno, variable) */
+.pick{display:flex;align-items:center;gap:10px;width:100%;background:var(--w);border:1px solid var(--lg);border-radius:13px;padding:11px 12px;margin-bottom:7px;cursor:pointer;font-family:var(--fn);text-align:left;}
+.pick .pk-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.pick .pk-t{flex:1;font-size:12px;font-weight:700;color:var(--k);line-height:1.3;}
+.pick .pk-t small{display:block;font-size:9.5px;color:var(--gr);font-weight:600;margin-top:1px;}
+.pick .pk-v{font-size:12.5px;font-weight:800;color:var(--k);flex-shrink:0;}
+.pick .pk-ar{font-size:16px;color:#C8D0D8;flex-shrink:0;}
+/* selector de nivel de explicación */
+.expl{display:flex;gap:5px;margin-bottom:10px;}
+.expl button{flex:1;padding:6px 4px;border-radius:10px;border:1.5px solid var(--lg);background:var(--w);font-family:var(--fn);font-size:9.5px;font-weight:800;color:var(--gr);cursor:pointer;}
+.expl button.on{background:var(--gd);border-color:var(--gd);color:#fff;}
+/* fila de configuración (admin) */
+.cfg-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--lg);}
+.cfg-row:last-child{border:none;}
+.cfg-row .cr-t{flex:1;font-size:12px;font-weight:700;color:var(--k);}
+.cfg-row .cr-t small{display:block;font-size:9.5px;color:var(--gr);font-weight:600;margin-top:1px;}
+.sw{width:40px;height:23px;border-radius:12px;background:var(--lg);border:none;position:relative;cursor:pointer;flex-shrink:0;transition:background .15s;}
+.sw::after{content:'';position:absolute;top:2.5px;left:2.5px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s var(--ease);}
+.sw.on{background:var(--g);}
+.sw.on::after{transform:translateX(17px);}
 .fbar-lbl{display:flex;align-items:center;gap:6px;margin:8px 14px 0;font-size:8.5px;font-weight:800;letter-spacing:.8px;color:var(--gr);}
 .riskbtn{flex:1;border:none;border-radius:14px;color:#fff;padding:11px 4px;font-weight:800;cursor:pointer;text-align:center;font-family:var(--fn);font-size:10.5px;display:flex;flex-direction:column;gap:1px;align-items:center;line-height:1.3;box-shadow:var(--shadow);}
 .riskbtn b{font-size:19px;font-weight:800;}
@@ -600,12 +648,12 @@ input[type=range]{width:100%;height:6px;border-radius:4px;accent-color:var(--g);
 button,[onclick],.chip,.tip,.cargarow,.nrow,.drcard,.blk-h,.fsel,.riskbtn,.fichabtn,.cal-day{
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;
 }
-.chip,.iconbtn,.nb,.yn,.xbtn,.riskbtn,.cargarow,.fichabtn,.blk-h,.fsel,.cal-day,.zrow,.sc,.emo,.bopt,.btn,.tip,.bigcard,.statebig,.reco{
+.chip,.iconbtn,.nb,.yn,.xbtn,.riskbtn,.cargarow,.fichabtn,.blk-h,.fsel,.cal-day,.zrow,.sc,.emo,.bopt,.btn,.tip,.bigcard,.statebig,.reco,.lvl,.acc-h,.pick,.fline{
   transition:transform var(--press) ease-out,background .15s,border-color .15s,color .15s,box-shadow .15s;
 }
 .chip:active,.yn:active,.xbtn:active,.fichabtn:active,.fsel:active,.zrow:active,.sc:active,.emo:active,.bopt:active,.reco:active{transform:scale(.97);}
 .iconbtn:active,.nb:active{transform:scale(.9);}
-.riskbtn:active,.cargarow:active,.blk-h:active,.tip:active,.drcard:active,.bigcard:active,.statebig:active{transform:scale(.985);}
+.riskbtn:active,.cargarow:active,.blk-h:active,.tip:active,.drcard:active,.bigcard:active,.statebig:active,.lvl:active,.pick:active,.acc-h:active{transform:scale(.985);}
 .cal-day:active{transform:scale(.92);}
 .nrow[onclick]:active{transform:scale(.99);}
 /* apple-design §14 · "Reduced motion doesn't mean no feedback": se reemplaza el movimiento
@@ -1438,193 +1486,118 @@ button,[onclick],.chip,.tip,.cargarow,.nrow,.drcard,.blk-h,.fsel,.riskbtn,.ficha
   </div>
 </div>
 
-<!-- ─── SCREEN: RRHH · PANEL (alertas + recomendación + resumen) ─── -->
+<!-- ─── SCREEN: RRHH · RESUMEN GENERAL (ronda 09/09 · nivel 1: solo los tres niveles de riesgo) ─── -->
 <div class="screen" id="s-rrhh">
   <div class="hdr" style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
-    <div><h1>Panel RRHH</h1><p id="rrhhSaludo">Estado general · participación · demanda asistencial</p></div>
+    <div><h1>Resumen general</h1><p id="rrhhSaludo">¿Qué está pasando? Tocá un nivel para entender, profundizar y actuar.</p></div>
     <button class="chip" style="flex-shrink:0;margin-top:4px;padding:7px 12px;font-size:10.5px;" onclick="goRole()" aria-label="Salir de la app"><i class="ti ti-logout" style="font-size:11px;vertical-align:-1px;" aria-hidden="true"></i> Salir</button>
   </div>
   <div class="scroll">
-
-    <div class="fbar-lbl"><i class="ti ti-filter" style="font-size:11px;" aria-hidden="true"></i> FILTROS DE LA CONSULTA</div>
-    <div class="fbar">
-      <label class="fsel" style="cursor:pointer;"><span>📍 ÁREA</span><select class="fdate" id="fAreaSel" style="cursor:pointer;" onchange="rfSel('')"></select></label>
-      <label class="fsel" style="cursor:pointer;"><span>🕒 TURNO</span><select class="fdate" id="fTurnoSel" style="cursor:pointer;" onchange="rfSel('')"></select></label>
-      <label class="fsel" style="cursor:text;"><span>📅 DESDE</span><input type="date" class="fdate" id="fDesde" onchange="rfDates('')"></label>
-      <label class="fsel" style="cursor:text;"><span>📅 HASTA</span><input type="date" class="fdate" id="fHasta" onchange="rfDates('')"></label>
+    <!-- §21.1 · la misma información, distinta presentación según quién la mira -->
+    <div class="chips" id="rrVista" style="padding:4px 14px 2px;align-items:center;"></div>
+    <button class="fline" id="fline" onclick="rfToggle('')"><i class="ti ti-filter" style="font-size:13px;color:var(--gr);" aria-hidden="true"></i><span class="fl-t" id="rrhhRangoLbl">—</span><span class="fl-e">Cambiar</span></button>
+    <div class="fwrap" id="fwrap">
+      <div class="fbar" style="grid-template-columns:1fr 1fr 1fr;position:static;">
+        <label class="fsel" style="cursor:pointer;"><span>🗓 PERÍODO</span><select class="fdate" id="fPerSel" style="cursor:pointer;" onchange="rfPer('')"></select></label>
+        <label class="fsel" style="cursor:text;"><span>📅 DESDE</span><input type="date" class="fdate" id="fDesde" onchange="rfDates('')"></label>
+        <label class="fsel" style="cursor:text;"><span>📅 HASTA</span><input type="date" class="fdate" id="fHasta" onchange="rfDates('')"></label>
+      </div>
+      <div class="fbar" style="grid-template-columns:1fr 1fr auto;padding-top:0;position:static;">
+        <label class="fsel" style="cursor:pointer;"><span>📍 ÁREA</span><select class="fdate" id="fAreaSel" style="cursor:pointer;" onchange="rfSel('')"></select></label>
+        <label class="fsel" style="cursor:pointer;"><span>🕒 TURNO</span><select class="fdate" id="fTurnoSel" style="cursor:pointer;" onchange="rfSel('')"></select></label>
+        <button class="chip" style="padding:6px 10px;font-size:10px;align-self:center;" onclick="rfReset()">↺</button>
+      </div>
     </div>
-    <div style="display:flex;align-items:center;gap:8px;margin:8px 14px 2px;">
-      <button onclick="rfShowDays()" style="flex:1;text-align:left;background:none;border:none;padding:0;cursor:pointer;font-family:var(--fn);font-size:10px;color:var(--gr);font-weight:600;line-height:1.4;"><span id="rrhhRangoLbl">Sin filtros: últimos 7 días</span> <span style="color:var(--gd);text-decoration:underline;">ver cuáles</span></button>
-      <button class="chip" style="flex:none;padding:5px 10px;font-size:10px;" onclick="rfReset()">↺ Últimos 7 días</button>
-    </div>
-    <div id="rrhhBaseHint" style="display:none;align-items:flex-start;gap:7px;margin:8px 14px 0;background:var(--blt);border:1px solid #BFD8FF;border-radius:12px;padding:8px 11px;">
+    <div id="rrhhBaseHint" style="display:none;align-items:flex-start;gap:7px;margin:6px 14px 0;background:var(--blt);border:1px solid #BFD8FF;border-radius:12px;padding:8px 11px;">
       <span style="font-size:12px;">ℹ️</span>
       <span style="font-size:10px;color:var(--bl);line-height:1.5;flex:1;">La base simulada llega al <b>20/06</b>: en este rango ves sobre todo lo cargado en la demo. <a onclick="rfBase()" style="font-weight:800;text-decoration:underline;cursor:pointer;color:var(--bl);">Ver la última semana completa (14–20/06)</a></span>
     </div>
 
-    <!-- BLOQUE 1 · ESTADO GENERAL (solo los niveles de riesgo · el detalle en su pantalla) -->
-    <div class="blk">
-      <button class="blk-h" onclick="rrhhTab('rrhhestado',null)">
-        <span class="bn">1</span><h3>📊 Estado general</h3>
-        <span class="go">Ver estadísticas <i class="ti ti-chevron-right" style="font-size:12px;" aria-hidden="true"></i></span>
-      </button>
-      <div class="blk-b">
-        <div style="display:flex;gap:8px;margin:0 10px 8px;" id="riskBtns">
-          <button class="riskbtn" id="rkElevBtn" style="background:#DC2626;" onclick="satOpen('elevado')">Riesgo<br>elevado<b id="rkElevN">—</b><small>sector-turno</small></button>
-          <button class="riskbtn" id="rkModBtn" style="background:#F59E0B;" onclick="satOpen('moderado')">Riesgo<br>moderado<b id="rkModN">—</b><small>sector-turno</small></button>
-          <button class="riskbtn" id="rkBajoBtn" style="background:#22C55E;" onclick="satOpen('bajo')">Riesgo<br>bajo<b id="rkBajoN">—</b><small>sector-turno</small></button>
-        </div>
-        <div style="font-size:9.5px;color:var(--gr);margin:0 12px 8px;line-height:1.5;">Tocá un nivel para abrir el <b>SAT</b> con los mismos filtros. Solo aparecen los niveles presentes en el resultado.</div>
+    <!-- NIVEL 1 · RESUMEN -->
+    <div id="rrResumen" style="margin-top:10px;"></div>
+
+    <div style="padding:4px 14px 12px;font-size:10px;color:var(--gr);line-height:1.5;display:flex;gap:6px;">
+      <i class="ti ti-lock" style="font-size:13px;color:var(--g);flex-shrink:0;" aria-hidden="true"></i>
+      <span>Agregado y anónimo. RRHH nunca ve registros individuales.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SCREEN: RRHH · NIVEL DE RIESGO (nivel 2: solo lo del nivel elegido) ─── -->
+<div class="screen" id="s-rrhhnivel">
+  <div class="hdr" style="display:flex;align-items:flex-start;gap:10px;"><button class="iconbtn" style="flex-shrink:0;margin-top:3px;" onclick="goBack()" aria-label="Volver"><i class="ti ti-arrow-left" aria-hidden="true"></i></button><div><h1 id="rrNivelH1">—</h1><p id="rrNivelP">—</p></div></div>
+  <div class="scroll">
+    <button class="fline" id="flineNiv" onclick="rfToggle('Niv')"><i class="ti ti-filter" style="font-size:13px;color:var(--gr);" aria-hidden="true"></i><span class="fl-t" id="rrhhRangoLblNiv">—</span><span class="fl-e">Cambiar</span></button>
+    <div class="fwrap" id="fwrapNiv">
+      <div class="fbar" style="grid-template-columns:1fr 1fr 1fr;position:static;">
+        <label class="fsel" style="cursor:pointer;"><span>🗓 PERÍODO</span><select class="fdate" id="fPerSelNiv" style="cursor:pointer;" onchange="rfPer('Niv')"></select></label>
+        <label class="fsel" style="cursor:text;"><span>📅 DESDE</span><input type="date" class="fdate" id="fDesdeNiv" onchange="rfDates('Niv')"></label>
+        <label class="fsel" style="cursor:text;"><span>📅 HASTA</span><input type="date" class="fdate" id="fHastaNiv" onchange="rfDates('Niv')"></label>
+      </div>
+      <div class="fbar" style="grid-template-columns:1fr 1fr auto;padding-top:0;position:static;">
+        <label class="fsel" style="cursor:pointer;"><span>📍 ÁREA</span><select class="fdate" id="fAreaSelNiv" style="cursor:pointer;" onchange="rfSel('Niv')"></select></label>
+        <label class="fsel" style="cursor:pointer;"><span>🕒 TURNO</span><select class="fdate" id="fTurnoSelNiv" style="cursor:pointer;" onchange="rfSel('Niv')"></select></label>
+        <button class="chip" style="padding:6px 10px;font-size:10px;align-self:center;" onclick="rfReset()">↺</button>
       </div>
     </div>
-
-    <!-- BLOQUE 2 · PARTICIPACIÓN -->
-    <div class="blk">
-      <button class="blk-h" onclick="rrhhTab('rrhhpart',null)">
-        <span class="bn">2</span><h3>👥 Participación</h3>
-        <span class="go">Ver detalle <i class="ti ti-chevron-right" style="font-size:12px;" aria-hidden="true"></i></span>
-      </button>
-      <div class="blk-b"><div class="sem" id="rrhhPart" style="margin:0 10px 8px;"></div></div>
-    </div>
-
-    <!-- BLOQUE 3 · DEMANDA ASISTENCIAL -->
-    <div class="blk">
-      <button class="blk-h" onclick="rrhhTab('rrhhdem',null)">
-        <span class="bn">3</span><h3>🩺 Demanda asistencial</h3>
-        <span class="go">Ver detalle <i class="ti ti-chevron-right" style="font-size:12px;" aria-hidden="true"></i></span>
-      </button>
-      <div class="blk-b"><div class="sem" id="rrhhDemTiles" style="margin:0 10px 8px;"></div></div>
-    </div>
-
-    <div style="padding:2px 14px 10px;font-size:10px;color:var(--gr);line-height:1.5;border-top:1px solid var(--lg);margin-top:4px;">
-      <i class="ti ti-lock" style="font-size:12px;margin-right:4px;" aria-hidden="true"></i>Todo agregado y anónimo. RRHH no ve: conversaciones privadas · diagnósticos individuales · datos clínicos identificables. Para publicar contenidos usá <b>Cargar</b> en el menú de abajo.
-    </div>
+    <div id="rrNivelBody" style="margin-top:10px;"></div>
   </div>
 </div>
 
-<!-- ─── SCREEN: RRHH · ESTADO GENERAL (estadísticas) ─── -->
-<div class="screen" id="s-rrhhestado">
-  <div class="hdr" style="display:flex;align-items:flex-start;gap:10px;">
-    <button class="iconbtn" style="flex-shrink:0;margin-top:3px;" onclick="goBack()" aria-label="Volver"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
-    <div><h1>📊 Estado general</h1><p>Emoción · Energía · Molestias (33,33&nbsp;% cada una) sobre el rango filtrado</p></div>
-  </div>
+<!-- ─── SCREEN: RRHH · SECTOR · TURNO (nivel 3) ─── -->
+<div class="screen" id="s-rrhhsector">
+  <div class="hdr" style="display:flex;align-items:flex-start;gap:10px;"><button class="iconbtn" style="flex-shrink:0;margin-top:3px;" onclick="goBack()" aria-label="Volver"><i class="ti ti-arrow-left" aria-hidden="true"></i></button><div><h1 id="rrSecH1">—</h1><p id="rrSecP">—</p></div></div>
+  <div class="scroll"><div id="rrSectorBody" style="margin-top:8px;"></div></div>
+</div>
+
+<!-- ─── SCREEN: RRHH · VARIABLE (§9) ─── -->
+<div class="screen" id="s-rrhhvar">
+  <div class="hdr" style="display:flex;align-items:flex-start;gap:10px;"><button class="iconbtn" style="flex-shrink:0;margin-top:3px;" onclick="goBack()" aria-label="Volver"><i class="ti ti-arrow-left" aria-hidden="true"></i></button><div><h1 id="rrVarH1">—</h1><p id="rrVarP">—</p></div></div>
   <div class="scroll">
-    <div class="fbar-lbl"><i class="ti ti-filter" style="font-size:11px;" aria-hidden="true"></i> FILTROS DE LA CONSULTA</div>
-    <div class="fbar">
-      <label class="fsel" style="cursor:pointer;"><span>📍 ÁREA</span><select class="fdate" id="fAreaSelEst" style="cursor:pointer;" onchange="rfSel('Est')"></select></label>
-      <label class="fsel" style="cursor:pointer;"><span>🕒 TURNO</span><select class="fdate" id="fTurnoSelEst" style="cursor:pointer;" onchange="rfSel('Est')"></select></label>
-      <label class="fsel" style="cursor:text;"><span>📅 DESDE</span><input type="date" class="fdate" id="fDesdeEst" onchange="rfDates('Est')"></label>
-      <label class="fsel" style="cursor:text;"><span>📅 HASTA</span><input type="date" class="fdate" id="fHastaEst" onchange="rfDates('Est')"></label>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;margin:8px 14px 2px;">
-      <button onclick="rfShowDays()" style="flex:1;text-align:left;background:none;border:none;padding:0;cursor:pointer;font-family:var(--fn);font-size:10px;color:var(--gr);font-weight:600;line-height:1.4;"><span id="rrhhRangoLblEst">Sin filtros: últimos 7 días</span> <span style="color:var(--gd);text-decoration:underline;">ver cuáles</span></button>
-      <button class="chip" style="flex:none;padding:5px 10px;font-size:10px;" onclick="rfReset()">↺ Últimos 7 días</button>
-    </div>
-    <div class="card" id="egCard" style="margin-top:10px;">
-      <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px;">
-        <div style="width:64px;height:64px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;" id="egBadge">
-          <div style="font-size:21px;font-weight:800;line-height:1;" id="egScore">—</div>
-          <div style="font-size:8px;font-weight:700;opacity:.8;">de 5</div>
-        </div>
-        <div style="flex:1;">
-          <div style="font-size:13px;font-weight:800;color:var(--k);" id="egTitulo">Estado general</div>
-          <div style="font-size:10.5px;color:var(--gr);line-height:1.45;margin-top:2px;" id="egDetalle">—</div>
-        </div>
+    <button class="fline" id="flineVar" onclick="rfToggle('Var')"><i class="ti ti-filter" style="font-size:13px;color:var(--gr);" aria-hidden="true"></i><span class="fl-t" id="rrhhRangoLblVar">—</span><span class="fl-e">Cambiar</span></button>
+    <div class="fwrap" id="fwrapVar">
+      <div class="fbar" style="grid-template-columns:1fr 1fr 1fr;position:static;">
+        <label class="fsel" style="cursor:pointer;"><span>🗓 PERÍODO</span><select class="fdate" id="fPerSelVar" style="cursor:pointer;" onchange="rfPer('Var')"></select></label>
+        <label class="fsel" style="cursor:text;"><span>📅 DESDE</span><input type="date" class="fdate" id="fDesdeVar" onchange="rfDates('Var')"></label>
+        <label class="fsel" style="cursor:text;"><span>📅 HASTA</span><input type="date" class="fdate" id="fHastaVar" onchange="rfDates('Var')"></label>
       </div>
-      <div id="egVars"></div>
+      <div class="fbar" style="grid-template-columns:1fr 1fr auto;padding-top:0;position:static;">
+        <label class="fsel" style="cursor:pointer;"><span>📍 ÁREA</span><select class="fdate" id="fAreaSelVar" style="cursor:pointer;" onchange="rfSel('Var')"></select></label>
+        <label class="fsel" style="cursor:pointer;"><span>🕒 TURNO</span><select class="fdate" id="fTurnoSelVar" style="cursor:pointer;" onchange="rfSel('Var')"></select></label>
+        <button class="chip" style="padding:6px 10px;font-size:10px;align-self:center;" onclick="rfReset()">↺</button>
+      </div>
     </div>
-
-    <div class="sec">📈 Evolución del estado general en el rango</div>
-    <div class="card">
-      <svg class="spark" id="egSpark" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <div style="font-size:9px;color:var(--gr);text-align:right;" id="egSparkLbl">—</div>
-    </div>
-
-    <div class="sec">🏭 Por sector y turno</div>
-    <div class="card" style="padding:10px 13px;">
-      <table class="ttbl" id="egTable"></table>
-    </div>
-
-    <div style="margin:0 14px 14px;font-size:10px;color:var(--gr);line-height:1.5;display:flex;gap:6px;">
-      <i class="ti ti-lock" style="font-size:14px;color:var(--g);flex-shrink:0;" aria-hidden="true"></i>
-      <span>Con menos de 5 check-ins el detalle se oculta (🔒) para proteger el anonimato del grupo.</span>
-    </div>
+    <div id="rrVarBody" style="margin-top:10px;"></div>
   </div>
 </div>
 
-<!-- ─── SCREEN: RRHH · PARTICIPACIÓN (detalle) ─── -->
-<div class="screen" id="s-rrhhpart">
-  <div class="hdr" style="display:flex;align-items:flex-start;gap:10px;">
-    <button class="iconbtn" style="flex-shrink:0;margin-top:3px;" onclick="goBack()" aria-label="Volver"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
-    <div><h1>👥 Participación</h1><p>Quiénes están contestando y quiénes no · por área y turno</p></div>
-  </div>
+<!-- ─── SCREEN: RRHH · SOLICITAR ANÁLISIS (§11 · §12) ─── -->
+<div class="screen" id="s-rrhhanalisis">
+  <div class="hdr" style="display:flex;align-items:flex-start;gap:10px;"><button class="iconbtn" style="flex-shrink:0;margin-top:3px;" onclick="goBack()" aria-label="Volver"><i class="ti ti-arrow-left" aria-hidden="true"></i></button><div><h1>🔎 Solicitar análisis</h1><p>Definí qué querés analizar. VETA+ arma el análisis con la información disponible.</p></div></div>
   <div class="scroll">
-    <div class="fbar-lbl"><i class="ti ti-filter" style="font-size:11px;" aria-hidden="true"></i> FILTROS DE LA CONSULTA</div>
-    <div class="fbar">
-      <label class="fsel" style="cursor:pointer;"><span>📍 ÁREA</span><select class="fdate" id="fAreaSelPart" style="cursor:pointer;" onchange="rfSel('Part')"></select></label>
-      <label class="fsel" style="cursor:pointer;"><span>🕒 TURNO</span><select class="fdate" id="fTurnoSelPart" style="cursor:pointer;" onchange="rfSel('Part')"></select></label>
-      <label class="fsel" style="cursor:text;"><span>📅 DESDE</span><input type="date" class="fdate" id="fDesdePart" onchange="rfDates('Part')"></label>
-      <label class="fsel" style="cursor:text;"><span>📅 HASTA</span><input type="date" class="fdate" id="fHastaPart" onchange="rfDates('Part')"></label>
+    <div class="card" style="margin-top:8px;">
+      <div class="fbar" style="grid-template-columns:1fr 1fr;padding:0 0 6px;position:static;background:none;border:none;">
+        <label class="fsel" style="cursor:pointer;"><span>📍 ÁREA / SECTOR</span><select class="fdate" id="anArea" style="cursor:pointer;"></select></label>
+        <label class="fsel" style="cursor:pointer;"><span>🕒 TURNO</span><select class="fdate" id="anTurno" style="cursor:pointer;"></select></label>
+        <label class="fsel" style="cursor:pointer;"><span>🗓 PERÍODO</span><select class="fdate" id="anPeriodo" style="cursor:pointer;"></select></label>
+        <label class="fsel" style="cursor:pointer;"><span>📊 VARIABLE</span><select class="fdate" id="anVar" style="cursor:pointer;"></select></label>
+        <label class="fsel" style="cursor:pointer;"><span>🎯 INDICADOR</span><select class="fdate" id="anInd" style="cursor:pointer;"></select></label>
+        <label class="fsel" style="cursor:pointer;"><span>👥 GRUPO</span><select class="fdate" id="anGrupo" style="cursor:pointer;"></select></label>
+        <label class="fsel" style="cursor:pointer;grid-column:1 / -1;"><span>🧭 TIPO DE ANÁLISIS</span><select class="fdate" id="anTipo" style="cursor:pointer;"></select></label>
+      </div>
+      <div style="font-size:9.5px;font-weight:800;color:var(--gr);letter-spacing:.5px;margin:4px 0 5px;">REQUERIMIENTO ESPECÍFICO</div>
+      <textarea class="diary-ta" id="anTexto" style="min-height:64px;" placeholder="Ej.: Analizar el aumento del riesgo intermedio en el turno noche durante los últimos 60 días."></textarea>
+      <button class="btn btn-g" style="margin-top:10px;padding:12px;font-size:13px;" onclick="generarAnalisis()"><i class="ti ti-sparkles" aria-hidden="true"></i> Generar análisis</button>
     </div>
-    <div style="display:flex;align-items:center;gap:8px;margin:8px 14px 2px;">
-      <button onclick="rfShowDays()" style="flex:1;text-align:left;background:none;border:none;padding:0;cursor:pointer;font-family:var(--fn);font-size:10px;color:var(--gr);font-weight:600;line-height:1.4;"><span id="rrhhRangoLblPart">Sin filtros: últimos 7 días</span> <span style="color:var(--gd);text-decoration:underline;">ver cuáles</span></button>
-      <button class="chip" style="flex:none;padding:5px 10px;font-size:10px;" onclick="rfReset()">↺ Últimos 7 días</button>
-    </div>
-    <div class="sem" id="partTiles" style="margin-top:10px;"></div>
-
-    <div class="sec">✅ Dónde hay participación</div>
-    <div id="partAlta"></div>
-
-    <div class="sec">⚠️ Dónde falta participación</div>
-    <div id="partBaja"></div>
-
-    <div style="margin:2px 14px 12px;">
-      <button class="btn btn-out" style="padding:11px;font-size:12.5px;" onclick="rrhhTab('rrhhuso',null)"><i class="ti ti-device-mobile-check" aria-hidden="true"></i> Ver uso del sistema (adherencia y tiempos)</button>
-    </div>
-
-    <div class="sec">📅 Participación día por día</div>
-    <div class="card">
-      <svg class="spark" id="partSpark" viewBox="0 0 300 46" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <div style="font-size:9px;color:var(--gr);text-align:right;" id="partSparkLbl">—</div>
-    </div>
-
-    <div style="margin:0 14px 14px;font-size:10px;color:var(--gr);line-height:1.5;display:flex;gap:6px;">
-      <i class="ti ti-info-circle" style="font-size:14px;color:var(--g);flex-shrink:0;" aria-hidden="true"></i>
-      <span>Participación = colaboradores que hicieron al menos un check-in en el rango, sobre el total de la muestra filtrada. Nunca se muestra quién contestó y quién no: solo el agregado por área y turno.</span>
-    </div>
+    <div id="anResult"></div>
+    <div id="anHist"></div>
   </div>
 </div>
 
-<!-- ─── SCREEN: RRHH · SAT (ronda 28/08 · estado → qué → dónde → por qué → qué hacer) ─── -->
-<div class="screen" id="s-rrhhsat">
-  <div class="hdr" style="display:flex;align-items:flex-start;gap:10px;"><button class="iconbtn" style="flex-shrink:0;margin-top:3px;" onclick="goBack()" aria-label="Volver"><i class="ti ti-arrow-left" aria-hidden="true"></i></button><div><h1>SAT</h1><p>Sistema de Alerta Temprana · qué está cambiando, dónde, por qué y qué hacer</p></div></div>
-  <div class="scroll">
-
-    <div class="fbar-lbl"><i class="ti ti-filter" style="font-size:11px;" aria-hidden="true"></i> FILTROS DE LA CONSULTA</div>
-    <div class="fbar" style="grid-template-columns:1fr 1fr 1fr;">
-      <label class="fsel" style="cursor:pointer;"><span>🗓 PERÍODO</span><select class="fdate" id="fPerSelSat" style="cursor:pointer;" onchange="rfPer('Sat')"></select></label>
-      <label class="fsel" style="cursor:text;"><span>📅 FECHA DESDE</span><input type="date" class="fdate" id="fDesdeSat" onchange="rfDates('Sat')"></label>
-      <label class="fsel" style="cursor:text;"><span>📅 FECHA HASTA</span><input type="date" class="fdate" id="fHastaSat" onchange="rfDates('Sat')"></label>
-    </div>
-    <div class="fbar" style="grid-template-columns:1fr 1fr;padding-top:0;">
-      <label class="fsel" style="cursor:pointer;"><span>📍 ÁREA</span><select class="fdate" id="fAreaSelSat" style="cursor:pointer;" onchange="rfSel('Sat')"></select></label>
-      <label class="fsel" style="cursor:pointer;"><span>🕒 TURNO</span><select class="fdate" id="fTurnoSelSat" style="cursor:pointer;" onchange="rfSel('Sat')"></select></label>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;margin:8px 14px 2px;">
-      <button onclick="rfShowDays()" style="flex:1;text-align:left;background:none;border:none;padding:0;cursor:pointer;font-family:var(--fn);font-size:10px;color:var(--gr);font-weight:600;line-height:1.4;"><span id="rrhhRangoLblSat">Sin filtros: últimos 7 días</span> <span style="color:var(--gd);text-decoration:underline;">ver cuáles</span></button>
-      <button class="chip" style="flex:none;padding:5px 10px;font-size:10px;" onclick="rfReset()">↺ Limpiar</button>
-    </div>
-
-    <!-- TARJETA 1 · RESUMEN GENERAL: color + palabra, lectura en 5 segundos -->
-    <div class="sec" style="padding-top:12px;">Tarjeta 1 · Resumen general</div>
-    <button class="statebig" id="satEstado" onclick="satToggle()"></button>
-    <div id="satDetalle" style="display:none;"></div>
-
-    <div style="margin:6px 14px 14px;font-size:10px;color:var(--gr);line-height:1.5;display:flex;gap:6px;">
-      <i class="ti ti-lock" style="font-size:14px;color:var(--g);flex-shrink:0;" aria-hidden="true"></i>
-      <span>Todo <b>grupal y anónimo</b>: el SAT trabaja con tendencias por sector y turno, nunca con personas individuales.</span>
-    </div>
-  </div>
+<!-- ─── SCREEN: RRHH · DATOS UTILIZADOS Y METODOLOGÍA (§7 · el último nivel de profundización) ─── -->
+<div class="screen" id="s-rrhhmet">
+  <div class="hdr" style="display:flex;align-items:flex-start;gap:10px;"><button class="iconbtn" style="flex-shrink:0;margin-top:3px;" onclick="goBack()" aria-label="Volver"><i class="ti ti-arrow-left" aria-hidden="true"></i></button><div><h1>Datos y metodología</h1><p>De dónde sale cada resultado que muestra VETA+</p></div></div>
+  <div class="scroll"><div id="rrMetBody" style="margin-top:8px;"></div></div>
 </div>
 
 <!-- ─── SCREEN: RRHH · CALENDARIO (ronda 28/08 · demanda por día) ─── -->
@@ -2164,6 +2137,12 @@ button,[onclick],.chip,.tip,.cargarow,.nrow,.drcard,.blk-h,.fsel,.riskbtn,.ficha
   </div>
 </div>
 
+<!-- ─── SCREEN: ADMIN · CONFIGURACIÓN (ronda 09/09 · §13 modular · §21.5 adaptativa) ─── -->
+<div class="screen" id="s-adminconf">
+  <div class="hdr" style="display:flex;align-items:flex-start;gap:10px;"><button class="iconbtn" style="flex-shrink:0;margin-top:3px;" onclick="goBack()" aria-label="Volver"><i class="ti ti-arrow-left" aria-hidden="true"></i></button><div><h1>⚙️ Configuración</h1><p>Módulos, vistas, explicaciones y criterios · sin tocar código</p></div></div>
+  <div class="scroll"><div id="cfgBody" style="margin-top:8px;"></div></div>
+</div>
+
 <!-- ─── SCREEN: NOTIFICACIONES ─── -->
 <div class="screen" id="s-notif">
   <div class="hdr" style="display:flex;align-items:flex-start;gap:10px;">
@@ -2388,6 +2367,14 @@ button,[onclick],.chip,.tip,.cargarow,.nrow,.drcard,.blk-h,.fsel,.riskbtn,.ficha
   </div>
 </div>
 
+<!-- TRAZABILIDAD (§7) · hoja que explica de dónde salió un resultado -->
+<div class="overlay-wrap" id="trazaWrap" style="align-items:flex-end;padding:0;">
+  <div style="width:100%;max-height:88%;overflow-y:auto;background:var(--w);border-radius:24px 24px 0 0;padding:22px 18px 18px;box-shadow:0 -20px 50px -20px rgba(0,0,0,.4);scrollbar-width:none;">
+    <div id="trazaBody"></div>
+    <button class="btn btn-out" style="margin-top:12px;padding:11px;font-size:12.5px;" onclick="hideAllOverlays()">Cerrar</button>
+  </div>
+</div>
+
 <!-- MSG BANNER -->
 <div class="msg-bar" id="msgBar"></div>
 
@@ -2418,7 +2405,7 @@ let NAV_HIST = [];
 let NAV_DIR = 'tab';
 function navDirFor(id){
   if (NAV_DIR === 'back'){ NAV_DIR = 'push'; return 'nav-back'; }
-  const tabs = (CUR && CUR.rol === 'rrhh') ? RRHH_TABS
+  const tabs = (CUR && CUR.rol === 'rrhh') ? rrhhTabs()
              : (CUR && CUR.rol === 'medico') ? MED_TABS
              : (CUR && CUR.rol === 'admin') ? ADMIN_TABS
              : EMP_TABS;
@@ -2548,7 +2535,7 @@ function makeDismissable(wrapId, onDismiss){
 }
 
 function hideAllOverlays(){
-  ['alarmWrap','turnoWrap','pausaWrap','bannerWrap'].forEach(id => {
+  ['alarmWrap','turnoWrap','pausaWrap','bannerWrap','trazaWrap'].forEach(id => {
     const w = document.getElementById(id);
     w.classList.remove('on', 'dragging');
     if (w.firstElementChild) w.firstElementChild.style.transform = '';   // limpia el arrastre
@@ -2572,6 +2559,8 @@ const V_LOCAL = (() => {
   d.xp       = d.xp       || {};   // dni -> XP ganados durante la demo (se suman a la base)
   d.canjes   = d.canjes   || {};   // dni -> [id de premio canjeado]
   d.lib      = d.lib      || {};   // dni -> {visits, opens:{id:n}, done:{id:true}, cat:{k:n}, fechas:{id:'M-D'}, xpDado:{id:true}}
+  d.analisis = d.analisis || [];   // análisis solicitados por RRHH (§11/§12): {f, req, titulo}
+  d.cfg      = d.cfg      || {};   // configuración editable desde Admin (§13): pisa a VETA_CFG_DEF
   return d;
 })();
 function saveLocal(){ try { localStorage.setItem('veta_local', JSON.stringify(V_LOCAL)); } catch (e) {} }
@@ -2611,6 +2600,39 @@ function curColab(){
   if (CUR && CUR.rol === 'empleado') return CUR;
   const e = DB.empleadosIdx[String(DB.colab.dni)];
   return {rol: 'empleado', dni: String(DB.colab.dni), nombre: e.n, apellido: e.a, sector: e.s, turno: e.t, edad: e.e, grupo: e.g, puesto: e.p};
+}
+
+/* ═══════════ CONFIGURACIÓN (ronda 09/09 · §13 flexibilidad · §21.5 información adaptativa) ═══════════
+   "Los elementos deben poder agregarse, modificarse, activarse o desactivarse mediante configuración,
+   sin tener que rediseñar toda la plataforma". Todo lo que acá figura se edita desde el perfil
+   Administrador (pantalla Configuración) y se persiste en V_LOCAL.cfg; el código solo lee CFG(). */
+const VETA_CFG_DEF = {
+  modulos: {   // pestañas y bloques por perfil: apagar uno lo saca del menú y de la navegación
+    rrhh: {resumen: true, analizar: true, demanda: true, cargar: true, calendario: true, reconocimientos: true},
+  },
+  vista: 'rrhh',            // vista por defecto del perfil RRHH: direccion · rrhh · supervision (§21.1)
+  explicacion: 'simple',    // nivel de explicación por defecto: simple · intermedio · avanzado (§21.2)
+  umbrales: {               // criterios del nivel de riesgo (se muestran en la trazabilidad, §7)
+    elevadoDias: 7,         // días corridos con una variable crítica → riesgo elevado
+    scoreIntermedio: 3.5,   // estado general por debajo de esto → riesgo intermedio
+    kAnon: 5,               // con menos check-ins que esto el detalle se oculta (anonimato)
+  },
+  evolucionDias: 60,        // ventana de las evoluciones ("Evolución últimos 60 días")
+};
+function CFG(){
+  const d = VETA_CFG_DEF, u = V_LOCAL.cfg || {};
+  return {
+    modulos: {rrhh: Object.assign({}, d.modulos.rrhh, (u.modulos || {}).rrhh || {})},
+    vista: u.vista || d.vista,
+    explicacion: u.explicacion || d.explicacion,
+    umbrales: Object.assign({}, d.umbrales, u.umbrales || {}),
+    evolucionDias: u.evolucionDias || d.evolucionDias,
+  };
+}
+function cfgSet(path, val){   // cfgSet('modulos.rrhh.demanda', false)
+  const p = path.split('.'); let o = (V_LOCAL.cfg = V_LOCAL.cfg || {});
+  for (let i = 0; i < p.length - 1; i++) o = (o[p[i]] = o[p[i]] || {});
+  o[p[p.length - 1]] = val; saveLocal();
 }
 
 /* ── helpers de fechas y fusión base + overlay ── */
@@ -2653,6 +2675,7 @@ function aggRange(f){
     const [s, t] = key.split('|');
     if (f.area && f.area !== 'Todas' && s !== f.area) continue;
     if (f.turno && f.turno !== 'Todos' && t !== f.turno) continue;
+    if (f.combos && !f.combos.has(key)) continue;   // §8/§10: profundizar solo en un nivel o un sector-turno
     for (const md in DB.daily[key]){
       if (!mdset.has(md)) continue;
       const c = DB.daily[key][md];
@@ -2664,6 +2687,7 @@ function aggRange(f){
     const e = DB.empleadosIdx[dni]; if (!e) continue;
     if (f.area && f.area !== 'Todas' && e.s !== f.area) continue;
     if (f.turno && f.turno !== 'Todos' && e.t !== f.turno) continue;
+    if (f.combos && !f.combos.has(e.s + '|' + e.t)) continue;
     for (const md in V_LOCAL.checkins[dni]){
       if (!mdset.has(md)) continue;
       const c = V_LOCAL.checkins[dni][md];
@@ -2683,6 +2707,7 @@ function getSols(f){
     const e = DB.empleadosIdx[s[1]]; if (!e) return false;
     if (f.area && f.area !== 'Todas' && e.s !== f.area) return false;
     if (f.turno && f.turno !== 'Todos' && e.t !== f.turno) return false;
+    if (f.combos && !f.combos.has(e.s + '|' + e.t)) return false;
     if (f.tipo && f.tipo !== 'Todas' && s[2] !== f.tipo) return false;
     if (f.grupo && f.grupo !== 'Todos' && e.g !== f.grupo) return false;
     return true;
@@ -2698,7 +2723,7 @@ function enterApp(role){
     buildEmployeeNav();
     showNav(true);
     nav('home', null);                   // el Inicio integra el check-in del día
-  } else if (role === 'rrhh'){ buildRrhhNav(); showScreen('rrhh'); showNav(true); rrhhInit(); }
+  } else if (role === 'rrhh'){ RR.vista = null; RR.expl = null; buildRrhhNav(); showScreen(rrhhTabs()[0] || 'rrhh'); showNav(true); rrhhInit(); renderResumen(); }
   else if (role === 'medico'){ buildMedicoNav(); showScreen('medico'); showNav(true); renderMedico(); }
   else if (role === 'admin'){ buildAdminNav(); showScreen('admindata'); showNav(true); renderAdminData(); }
 }
@@ -2721,30 +2746,36 @@ function buildEmployeeNav(){
 }
 
 /* RRHH v12: Panel · SAT · Demanda · Cargar (a-d) · Calendario · Logros */
-const RRHH_TABS = ['rrhh','rrhhsat','rrhhdem','rrhhcargar','rrhhcal','rrhhlogros'];
-const RRHH_PARENT = {rrhhnotif:'rrhhcargar', rrhhcom:'rrhhcargar', rrhhpremios:'rrhhcargar', rrhhbiblio:'rrhhcargar', rrhhuso:'rrhh', tips:'rrhh', rrhhestado:'rrhh', rrhhpart:'rrhh', rrhhsat:'rrhhsat'};
+/* RRHH (ronda 09/09): las pestañas salen de la configuración (§13). Resumen · Analizar · Demanda · Cargar · Calendario · Reconocimientos */
+const RRHH_MODS = [
+  ['resumen', 'rrhh', 'Resumen', 'layout-dashboard', 'Resumen general'],
+  ['analizar', 'rrhhanalisis', 'Analizar', 'zoom-question', 'Solicitar análisis'],
+  ['demanda', 'rrhhdem', 'Demanda', 'stethoscope', 'Demanda asistencial'],
+  ['cargar', 'rrhhcargar', 'Cargar', 'upload', 'Cargar contenidos'],
+  ['calendario', 'rrhhcal', 'Calend.', 'calendar-month', 'Calendario'],
+  ['reconocimientos', 'rrhhlogros', 'Reconoc.', 'star', 'Reconocimientos a equipos'],
+];
+function rrhhTabs(){ const m = CFG().modulos.rrhh; return RRHH_MODS.filter(x => m[x[0]]).map(x => x[1]); }
+const RRHH_PARENT = {rrhhnotif:'rrhhcargar', rrhhcom:'rrhhcargar', rrhhpremios:'rrhhcargar', rrhhbiblio:'rrhhcargar', rrhhuso:'rrhh', tips:'rrhh', rrhhnivel:'rrhh', rrhhsector:'rrhh', rrhhvar:'rrhh', rrhhmet:'rrhh'};
 function buildRrhhNav(){
   const nav = document.getElementById('mainNav'); nav.style.display = 'flex';
   nav.classList.remove('five'); nav.classList.add('compact');
-  nav.innerHTML = `
-    <button class="nb" style="flex:none;padding:4px 5px;" onclick="goRole()" aria-label="Salir"><i class="ti ti-arrow-left" aria-hidden="true"></i>Salir</button>
-    <button class="nb on" onclick="rrhhTab('rrhh',this)" aria-label="Panel"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Panel</button>
-    <button class="nb" onclick="rrhhTab('rrhhsat',this)" aria-label="SAT"><i class="ti ti-alert-hexagon" aria-hidden="true"></i>SAT</button>
-    <button class="nb" onclick="rrhhTab('rrhhdem',this)" aria-label="Demanda asistencial"><i class="ti ti-stethoscope" aria-hidden="true"></i>Demanda</button>
-    <button class="nb" onclick="rrhhTab('rrhhcargar',this)" aria-label="Cargar contenidos"><i class="ti ti-upload" aria-hidden="true"></i>Cargar</button>
-    <button class="nb" onclick="rrhhTab('rrhhcal',this)" aria-label="Calendario por área"><i class="ti ti-calendar-month" aria-hidden="true"></i>Calend.</button>
-    <button class="nb" onclick="rrhhTab('rrhhlogros',this)" aria-label="Reconocimientos a equipos"><i class="ti ti-star" aria-hidden="true"></i>Reconoc.</button>`;
+  const m = CFG().modulos.rrhh;
+  nav.innerHTML = `<button class="nb" style="flex:none;padding:4px 5px;" onclick="goRole()" aria-label="Salir"><i class="ti ti-arrow-left" aria-hidden="true"></i>Salir</button>` +
+    RRHH_MODS.filter(x => m[x[0]]).map((x, i) => `<button class="nb${i === 0 ? ' on' : ''}" onclick="rrhhTab('${x[1]}',this)" aria-label="${x[4]}"><i class="ti ti-${x[3]}" aria-hidden="true"></i>${x[2]}</button>`).join('');
 }
 function rrhhTab(id, btn){
   showScreen(id);
   const tabs = document.querySelectorAll('#mainNav .nb');
   tabs.forEach(b => b.classList.remove('on'));
   if (btn) btn.classList.add('on');
-  else { const top = RRHH_PARENT[id] || id; const idx = RRHH_TABS.indexOf(top); if (idx >= 0 && tabs[idx + 1]) tabs[idx + 1].classList.add('on'); }
-  if (id === 'rrhh') rrhhInit();
-  if (id === 'rrhhestado'){ rrhhInit(); renderEstado(); }
-  if (id === 'rrhhpart'){ rrhhInit(); renderPart(); }
-  if (id === 'rrhhsat') satRender();
+  else { const top = RRHH_PARENT[id] || id; const idx = rrhhTabs().indexOf(top); if (idx >= 0 && tabs[idx + 1]) tabs[idx + 1].classList.add('on'); }
+  if (id === 'rrhh'){ rrhhInit(); renderResumen(); }
+  if (id === 'rrhhnivel'){ rrhhInit(); renderNivel(); }
+  if (id === 'rrhhsector') renderSector();
+  if (id === 'rrhhvar'){ rrhhInit(); renderVar(); }
+  if (id === 'rrhhanalisis') renderAnalisis();
+  if (id === 'rrhhmet') renderMet();
   if (id === 'rrhhdem') renderDem();
   if (id === 'rrhhcal') renderAreaCal();
   if (id === 'rrhhcom') renderCom();
@@ -2804,7 +2835,8 @@ function rfFilters(){
   desde.setHours(0, 0, 0, 0); hastaF.setHours(12, 0, 0, 0);   // el día 'hasta' entra completo en el rango
   return {area: RF_OPTS.area[RRHH_F.area], turno: RF_OPTS.turno[RRHH_F.turno], desde, hasta: hastaF};
 }
-const FBARS = ['', 'Est', 'Part', 'Sat', 'Dem', 'Cal'];   // panel · estado · participación · SAT · demanda · calendario
+const FBARS = ['', 'Niv', 'Var', 'Dem', 'Cal'];   // resumen · nivel · variable · demanda · calendario
+function rfToggle(sfx){ const w = document.getElementById('fwrap' + (sfx || '')); if (w) w.classList.toggle('open'); }
 function rfPer(sfx){
   const e = document.getElementById('fPerSel' + (sfx || ''));
   if (!e) return;
@@ -2843,11 +2875,9 @@ function rrhhRefresh(){
   SAT_RECO = {};        // al cambiar el filtro cambia el diagnóstico: las recomendaciones tildadas ya no aplican
   rcalNav = false;      // el calendario vuelve a seguir el rango del filtro
   rrhhInit();
-  if (document.getElementById('s-rrhhestado').classList.contains('on')) renderEstado();
-  if (document.getElementById('s-rrhhpart').classList.contains('on')) renderPart();
+  rrRender();           // resumen · nivel · sector · variable · análisis (la que esté abierta)
   if (document.getElementById('s-rrhhdem').classList.contains('on')) renderDem();
   if (document.getElementById('s-rrhhcal').classList.contains('on')) renderAreaCal();
-  if (document.getElementById('s-rrhhsat').classList.contains('on')) satRender();
 }
 /* "ver cuáles": muestra los días exactos del rango */
 function rfShowDays(){
@@ -2857,12 +2887,13 @@ function rfShowDays(){
             : mds.slice(0, 3).map(m => m.replace('-', '/')).join(' · ') + ' … ' + mds.slice(-2).map(m => m.replace('-', '/')).join(' · ');
   showBanner('📅 ' + mds.length + ' días: ' + txt);
 }
-function rfBase(){ RRHH_F.desde = '2026-06-14'; RRHH_F.hasta = DB.corteISO; rrhhInit(); }
+function rfBase(){ RRHH_F.desde = '2026-06-14'; RRHH_F.hasta = DB.corteISO; rrhhRefresh(); }
 
 /* ── nivel de riesgo por sector-turno ──
    Variable crítica en el promedio diario del área: emoción ≤2 · energía ≤2 · molestias ≥4.
-   Sostenida ≥7 días corridos hasta el fin del rango → riesgo ELEVADO.
-   Días críticos sin sostenerse, o estado general del rango <3,50 → MODERADO. Resto → BAJO. */
+   Sostenida ≥ elevadoDias corridos hasta el fin del rango → riesgo ELEVADO.
+   Días críticos sin sostenerse, o estado general del rango < scoreIntermedio → INTERMEDIO. Resto → BAJO.
+   (Umbrales en CFG().umbrales · ronda 09/09: "moderado" pasó a llamarse INTERMEDIO, 🟠.) */
 function dayCrit(c){ return c[1] / c[0] <= 2 || c[2] / c[0] <= 2 || c[3] / c[0] >= 4; }
 function comboDayCell(key, md){
   const base = (DB.daily[key] || {})[md];
@@ -2907,7 +2938,8 @@ function riskLevels(f){
     let critDays = 0;
     agg.mds.forEach(md => { const cell = comboDayCell(key, md); if (cell && dayCrit(cell)) critDays++; });
     const st = critDays ? critStreak(key, f.hasta) : {dias: 0, fin: null};
-    const nivel = st.dias >= 7 ? 'elevado' : (critDays >= 1 || score < 3.5 ? 'moderado' : 'bajo');
+    const U = CFG().umbrales;   // §13: los criterios viven en la configuración, no en el código
+    const nivel = st.dias >= U.elevadoDias ? 'elevado' : (critDays >= 1 || score < U.scoreIntermedio ? 'intermedio' : 'bajo');
     const meta = DB.combos.find(x => x.s === s && x.t === t);
     out.push({key, s, t, checkins: c[0], head: meta ? meta.n : 0, emo, ener, dol, score, critDays, streak: st.dias, streakFin: st.fin, nivel});
   }
@@ -2922,6 +2954,7 @@ function partStats(f){
     const e = DB.empleadosIdx[dni];
     if (f.area !== 'Todas' && e.s !== f.area) continue;
     if (f.turno !== 'Todos' && e.t !== f.turno) continue;
+    if (f.combos && !f.combos.has(e.s + '|' + e.t)) continue;
     total++;
     const h = getHist(dni); let any = false;
     for (const md in h){ if (mdset.has(md)){ any = true; porDia[md] = (porDia[md] || 0) + 1; } }
@@ -2934,7 +2967,7 @@ function partStats(f){
 
 /* demanda del rango: urgentes (prio) · programadas (prog, con motivo) */
 function demStats(f){
-  const sols = getSols({area: f.area, turno: f.turno, desde: f.desde, hasta: f.hasta});
+  const sols = getSols({area: f.area, turno: f.turno, desde: f.desde, hasta: f.hasta, combos: f.combos});
   const tot = {prio: 0, prog: 0}; const por = {}; const motivos = {};
   sols.forEach(s => {
     const e = DB.empleadosIdx[s[1]];
@@ -2949,7 +2982,7 @@ function scoreCol(v){ return v >= 3.8 ? ['var(--gl)', 'var(--gd)', '🟢'] : v >
 
 function rrhhInit(){
   const sal = document.getElementById('rrhhSaludo');
-  if (sal && CUR && CUR.rol === 'rrhh') sal.textContent = '👋 ' + CUR.nombre + ' ' + CUR.apellido + ' · ' + CUR.cargo;
+  if (sal && CUR && CUR.rol === 'rrhh') sal.textContent = '👋 ' + CUR.nombre + ' · ¿Qué está pasando? Tocá un nivel para entender, profundizar y actuar.';
   const f = rfFilters();
   const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
   // desplegables reales de área y turno
@@ -2976,103 +3009,6 @@ function rrhhInit(){
   });
   const hint = document.getElementById('rrhhBaseHint');
   if (hint) hint.style.display = f.desde > new Date(DB.corteISO + 'T12:00:00') ? 'flex' : 'none';
-
-  // Estado general: Emoción + Energía + Molestias invertida, 33,33 % cada una
-  const levels = riskLevels(f);
-  const rawW = levels.reduce((a, c) => a + c.checkins, 0);
-  const W = rawW || 1;
-  const kAnon = rawW > 0 && rawW < 5;   // k-anonimato: con menos de 5 check-ins no se muestra el agregado
-  const emo = levels.reduce((a, c) => a + c.emo * c.checkins, 0) / W;
-  const ener = levels.reduce((a, c) => a + c.ener * c.checkins, 0) / W;
-  const dol = levels.reduce((a, c) => a + c.dol * c.checkins, 0) / W;
-  const score = (emo + ener + (6 - dol)) / 3;
-  const sc = scoreCol(score);
-  const badge = document.getElementById('egBadge');
-  if (badge){
-    badge.style.background = kAnon ? 'var(--bg)' : sc[0];
-    badge.style.color = kAnon ? 'var(--gr)' : sc[1];
-  }
-  set('egScore', kAnon ? '🔒' : (levels.length ? score.toFixed(2) : '—'));
-  const tit = document.getElementById('egTitulo');
-  if (tit) tit.textContent = kAnon ? '🔒 Muestra insuficiente'
-    : (levels.length ? sc[2] + ' ' + (score >= 3.8 ? 'Estado general estable' : score >= 3.2 ? 'Estado general a observar' : 'Estado general en alerta') : 'Sin datos');
-  const detEl = document.getElementById('egDetalle');
-  if (detEl) detEl.textContent = kAnon
-    ? 'Hay menos de 5 check-ins en el rango: el agregado no se muestra para proteger el anonimato. Ampliá el rango o quitá filtros.'
-    : (levels.length
-      ? 'Promedio del rango sobre ' + levels.length + ' sector-turno con datos (' + W + ' check-in' + (W === 1 ? '' : 's') + ').'
-      : 'Sin datos para los filtros elegidos.');
-  const vars = document.getElementById('egVars');
-  if (vars){
-    const row = (emoji, nombre, v, invert) => {
-      const x = invert ? 6 - v : v;
-      const col = x >= 3.8 ? '#22C55E' : x >= 3.2 ? '#F59E0B' : '#DC2626';
-      return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
-        <span style="font-size:13px;width:18px;text-align:center;">${emoji}</span>
-        <span style="flex:1;font-size:11px;font-weight:700;color:var(--k);">${nombre}</span>
-        <div style="flex:1.6;height:7px;border-radius:4px;background:var(--bg);overflow:hidden;"><div style="height:100%;width:${Math.max(4, Math.round((v - 1) / 4 * 100))}%;background:${col};border-radius:4px;"></div></div>
-        <span style="font-size:11px;font-weight:800;color:var(--k);width:32px;text-align:right;">${v.toFixed(2)}</span>
-      </div>`;
-    };
-    vars.innerHTML = (levels.length && !kAnon)
-      ? row('😊', 'Emoción', emo, false) + row('⚡', 'Energía', ener, false) + row('🦴', 'Molestias', dol, true)
-      : '';
-  }
-
-  // Botones de riesgo: aparecen solo los niveles con sectores en el resultado
-  const nBy = niv => levels.filter(c => c.nivel === niv).length;
-  set('rkElevN', nBy('elevado')); set('rkModN', nBy('moderado')); set('rkBajoN', nBy('bajo'));
-  const showBtn = (id, n) => { const e = document.getElementById(id); if (e) e.style.display = n > 0 ? 'flex' : 'none'; };
-  showBtn('rkElevBtn', nBy('elevado')); showBtn('rkModBtn', nBy('moderado')); showBtn('rkBajoBtn', nBy('bajo'));
-
-  // Participación: total de empleados · cuántos contestaron · % del total
-  const p = partStats(f);
-  const pb = document.getElementById('rrhhPart');
-  if (pb) pb.innerHTML = `
-    <div class="sp" style="background:var(--bg);"><div class="spv" style="color:var(--k);">${p.total}</div><div class="spl" style="color:var(--gr);">total de empleados</div></div>
-    <div class="sp" style="background:var(--blt);"><div class="spv" style="color:var(--bl);">${p.resp}</div><div class="spl" style="color:var(--bl);">contestaron</div></div>
-    <div class="sp" style="background:var(--gl);"><div class="spv" style="color:var(--gd);">${p.pct}%</div><div class="spl" style="color:var(--gd);">del total</div></div>`;
-
-  // Demanda asistencial del rango
-  const d = demStats(f);
-  const dt = document.getElementById('rrhhDemTiles');
-  if (dt) dt.innerHTML = `
-    <div class="sp" style="background:var(--rdb);"><div class="spv" style="color:var(--rdd);">${d.tot.prio}</div><div class="spl" style="color:var(--rdd);">🔴 Prioritarios</div></div>
-    <div class="sp" style="background:var(--amb);"><div class="spv" style="color:var(--amd);">${d.tot.prog}</div><div class="spl" style="color:var(--amd);">🟡 Programados</div></div>`;
-}
-
-/* ── Estado general · pantalla de estadísticas (se abre desde el bloque 1) ── */
-function renderEstado(){
-  const f = rfFilters();
-  const levels = riskLevels(f);
-  // evolución diaria del estado general en el rango
-  const agg = aggRange({area: f.area, turno: f.turno, desde: f.desde, hasta: f.hasta});
-  const serie = [], dias = [];
-  agg.mds.forEach(md => {
-    const c = agg.porDia[md];
-    if (c && c[0]){ serie.push((c[1] / c[0] + c[2] / c[0] + (6 - c[3] / c[0])) / 3); dias.push(md); }
-  });
-  if (serie.length > 1){
-    const t = trendTag(serie, false);
-    drawSpark('egSpark', serie, t.cls === 'tr' ? '#DC2626' : t.cls === 'ta' ? '#F59E0B' : '#00A878');
-  } else drawSpark('egSpark', [0, 0], '#9AA3AA');
-  const sl = document.getElementById('egSparkLbl');
-  if (sl) sl.textContent = serie.length > 1
-    ? serie.length + ' días con datos · de ' + serie[0].toFixed(2) + ' a ' + serie[serie.length - 1].toFixed(2)
-    : 'Sin datos suficientes en el rango';
-  // tabla por sector-turno
-  const t = document.getElementById('egTable');
-  if (t){
-    const NIV = {elevado: ['🔴', 'var(--rdd)'], moderado: ['🟡', 'var(--amd)'], bajo: ['🟢', 'var(--gd)']};
-    t.innerHTML = '<tr><th>Sector · turno</th><th style="text-align:center;">Estado</th><th style="text-align:center;">Check-ins</th></tr>' +
-      (levels.length ? levels.map(c => {
-        const n = NIV[c.nivel];
-        const val = c.checkins < 5 ? '🔒' : c.score.toFixed(2);
-        return `<tr><td><b>${c.s}</b><br><span style="font-size:9px;color:var(--gr);">turno ${c.t.toLowerCase()}</span></td>` +
-               `<td style="text-align:center;color:${n[1]};font-weight:800;">${n[0]} ${val}</td>` +
-               `<td style="text-align:center;">${c.checkins}</td></tr>`;
-      }).join('') : '<tr><td colspan="3" style="color:var(--gr);">Sin datos para los filtros elegidos.</td></tr>');
-  }
 }
 
 /* ── Participación · pantalla de detalle (dónde sí y dónde no) ── */
@@ -3083,6 +3019,7 @@ function partPorCombo(f){
     const e = DB.empleadosIdx[dni];
     if (f.area !== 'Todas' && e.s !== f.area) continue;
     if (f.turno !== 'Todos' && e.t !== f.turno) continue;
+    if (f.combos && !f.combos.has(e.s + '|' + e.t)) continue;
     const k = e.s + '|' + e.t;
     const o = (out[k] = out[k] || {s: e.s, t: e.t, total: 0, resp: 0});
     o.total++;
@@ -3092,39 +3029,6 @@ function partPorCombo(f){
   return Object.values(out).map(o => Object.assign(o, {pct: o.total ? Math.round(100 * o.resp / o.total) : 0}))
     .sort((a, b) => b.pct - a.pct);
 }
-function renderPart(){
-  const f = rfFilters();
-  const p = partStats(f);
-  const tiles = document.getElementById('partTiles');
-  if (tiles) tiles.innerHTML = `
-    <div class="sp" style="background:var(--bg);"><div class="spv" style="color:var(--k);">${p.total}</div><div class="spl" style="color:var(--gr);">total de empleados</div></div>
-    <div class="sp" style="background:var(--blt);"><div class="spv" style="color:var(--bl);">${p.resp}</div><div class="spl" style="color:var(--bl);">contestaron</div></div>
-    <div class="sp" style="background:var(--gl);"><div class="spv" style="color:var(--gd);">${p.pct}%</div><div class="spl" style="color:var(--gd);">del total</div></div>`;
-  const combos = partPorCombo(f);
-  const fila = c => {
-    const col = c.pct >= 70 ? '#22C55E' : c.pct >= 40 ? '#F59E0B' : '#DC2626';
-    return `<div style="display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--lg);">
-      <span style="flex:1;font-size:11.5px;color:var(--k);line-height:1.35;"><b>${c.s}</b><br><span style="font-size:9.5px;color:var(--gr);">turno ${c.t.toLowerCase()} · ${c.resp} de ${c.total}</span></span>
-      <span style="width:76px;height:7px;border-radius:4px;background:var(--bg);overflow:hidden;flex-shrink:0;"><span style="display:block;height:100%;width:${Math.max(3, c.pct)}%;background:${col};border-radius:4px;"></span></span>
-      <b style="font-size:12px;color:${col};width:36px;text-align:right;">${c.pct}%</b>
-    </div>`;
-  };
-  const alta = combos.filter(c => c.pct >= 70), baja = combos.filter(c => c.pct < 70);
-  const ba = document.getElementById('partAlta'), bb = document.getElementById('partBaja');
-  if (ba) ba.innerHTML = '<div class="card" style="padding:4px 13px 8px;">' +
-    (alta.length ? alta.map(fila).join('') : '<div style="font-size:11px;color:var(--gr);padding:8px 0;">Ningún sector-turno llega al 70&nbsp;% en el rango.</div>') + '</div>';
-  if (bb) bb.innerHTML = '<div class="card" style="padding:4px 13px 8px;">' +
-    (baja.length ? baja.map(fila).join('') + '<div style="font-size:10px;color:var(--gr);padding:8px 0 2px;line-height:1.5;">👉 Sugerencia: reforzar la comunicación en estos grupos o lanzar un desafío dirigido (Cargar → Premios).</div>'
-                 : '<div style="font-size:11px;color:var(--gd);padding:8px 0;font-weight:700;">🎉 Todos los sector-turno superan el 70&nbsp;% de participación.</div>') + '</div>';
-  // participación día por día
-  const dias = rangeMDs(f.desde, f.hasta);
-  const serie = dias.map(md => Math.round(100 * (p.porDia[md] || 0) / (p.total || 1)));
-  const conDatos = serie.filter(v => v > 0);
-  drawSpark('partSpark', conDatos.length > 1 ? serie : [0, 0], '#2563EB');
-  const sl = document.getElementById('partSparkLbl');
-  if (sl) sl.textContent = conDatos.length ? dias.length + ' días · promedio ' + Math.round(conDatos.reduce((a, b) => a + b, 0) / conDatos.length) + '%' : 'Sin datos en el rango';
-}
-
 /* acciones sembradas + las que se registran en la demo (V_LOCAL.acciones) */
 const ACCIONES_BASE = [
   {f: '6-9',  tipo: 'Recorrida preventiva',   resp: 'Área Médica',         estado: 'Resuelta',     sector: 'Perforación y Voladura'},
@@ -3217,7 +3121,7 @@ function satConc(k, inv, agg, aggP, f, fp){
 }
 function satDemPorCombo(f){
   const out = {};
-  getSols({area: f.area, turno: f.turno, desde: f.desde, hasta: f.hasta}).forEach(x => {
+  getSols({area: f.area, turno: f.turno, desde: f.desde, hasta: f.hasta, combos: f.combos}).forEach(x => {
     const e = DB.empleadosIdx[x[1]]; if (!e) return;
     const o = (out[e.s + '|' + e.t] = out[e.s + '|' + e.t] || {prio: 0, prog: 0});
     o[x[2]]++;
@@ -3229,8 +3133,10 @@ function satDemPorCombo(f){
 function satEngine(f){
   const dias = nDias(f);
   const prevH = new Date(f.desde.getTime() - 86400000); prevH.setHours(12, 0, 0, 0);
-  const prevD = new Date(prevH.getTime() - (dias - 1) * 86400000); prevD.setHours(0, 0, 0, 0);
-  const fp = {area: f.area, turno: f.turno, desde: prevD, hasta: prevH};
+  let prevD = new Date(prevH.getTime() - (dias - 1) * 86400000); prevD.setHours(0, 0, 0, 0);
+  const iniBase = dISO('4-1');                       // la base arranca el 1/4: la ventana anterior no puede ir más atrás
+  if (prevD < iniBase) prevD = new Date(iniBase);
+  const fp = {area: f.area, turno: f.turno, desde: prevD, hasta: prevH, combos: f.combos};
 
   const agg = aggRange(f), aggP = aggRange(fp);
   const glob = a => {
@@ -3293,7 +3199,7 @@ function satEngine(f){
   // ── nivel: combina el cambio detectado con el riesgo por sector-turno que ya calcula el panel ──
   const levels = riskLevels(f);
   const hayElev = levels.some(c => c.nivel === 'elevado');
-  const hayMod = levels.some(c => c.nivel === 'moderado');
+  const hayMod = levels.some(c => c.nivel === 'intermedio');
   const camb = vars.filter(v => v.peor && v.intensidad >= 1);
   /* señales del documento: persistencia (≥3 mediciones) · intensidad (supera lo esperado) ·
      tendencia (evolución negativa) · concentración (se repite en el mismo sector-turno).
@@ -3315,7 +3221,7 @@ function satEngine(f){
   const concs = camb.map(v => v.conc).filter(c => c && c.concentrada);
   const donde = concs.length ? concs[0] : null;
   const elevados = levels.filter(c => c.nivel === 'elevado');
-  const moderados = levels.filter(c => c.nivel === 'moderado');
+  const moderados = levels.filter(c => c.nivel === 'intermedio');
 
   return {f, fp, dias, vars, camb, nivel, levels, elevados, moderados, donde, agg, part: pa, dem: da, W: A.W, sinPrev, porElev, porMod};
 }
@@ -3459,24 +3365,23 @@ function satMensaje(e){
 }
 
 /* ── estado de la pantalla ── */
-let SAT_OPEN = false, SAT_FOCO = null, SAT_RECO = {}, SAT_RESP = 'Área Médica';
-function satOpen(n){ SAT_FOCO = n; SAT_OPEN = true; rrhhTab('rrhhsat', null); }
-function satToggle(){ SAT_OPEN = !SAT_OPEN; satRender(); }
-function satPick(t){ SAT_RECO[t] = !SAT_RECO[t]; satRender(); }
-function satResp(r){ SAT_RESP = r; satRender(); }
+let SAT_RECO = {}, SAT_RESP = 'Área Médica';
+function satOpen(n){ rrOpenNivel(n === 'moderado' ? 'intermedio' : n); }   // compatibilidad con scripts viejos
+function satPick(t){ SAT_RECO[t] = !SAT_RECO[t]; rrRender(); }
+function satResp(r){ SAT_RESP = r; rrRender(); }
 function satRegistrar(){
-  const e = satEngine(rfFilters());
+  const e = satEngine(scopeFilters());
   const sel = satRecoList(e).filter(x => SAT_RECO[x.t]);
   if (!sel.length){ showBanner('Tildá al menos una recomendación antes de registrar la acción'); return; }
   const sector = e.donde ? e.donde.s : (e.f.area !== 'Todas' ? e.f.area : (e.elevados[0] ? e.elevados[0].s : DB.sectores[0]));
   sel.forEach(x => V_LOCAL.acciones.push({f: mdOf(new Date()), tipo: x.t, resp: SAT_RESP, estado: 'Pendiente', sector}));
   saveLocal(); haptic([10, 40, 18]);
   SAT_RECO = {};
-  satRender();
+  rrRender();
   showBanner('✅ ' + sel.length + ' acción' + (sel.length > 1 ? 'es registradas' : ' registrada') + ' · ' + sector + ' · ' + SAT_RESP);
 }
 function satReeval(){
-  const e = satEngine(rfFilters());
+  const e = satEngine(scopeFilters());
   const d = RECO_NIVEL[e.nivel].reeval || 30;
   const fecha = new Date(lastDataDate().getTime() + d * 86400000);
   showBanner('📅 Reevaluación programada para el ' + fmtDia(fecha) + ' (' + d + ' días) · queda en la agenda del sector');
@@ -3498,119 +3403,464 @@ function satRecoList(e){
   return out;
 }
 
-function satRender(){
-  const f = rfFilters();
-  const e = satEngine(f);
-  const N = SAT_NIV[e.nivel];
 
-  // TARJETA 1 · el estado, en color y palabra
-  const st = document.getElementById('satEstado');
-  if (st){
-    st.style.background = N.bg; st.style.borderColor = N.bor;
-    st.classList.toggle('open', SAT_OPEN);
-    const sub = e.W ? (e.camb.length ? e.camb.length + ' variable' + (e.camb.length > 1 ? 's' : '') + ' con cambio · ' + e.part.resp + ' colaboradores midieron en el rango'
-                                     : 'Sin variables con cambio relevante · ' + e.part.resp + ' colaboradores midieron en el rango')
-                    : 'Sin check-ins en el rango elegido.';
-    st.innerHTML = `<div class="sb-dot" style="background:${N.bor}55;">${N.e}</div>
-      <div class="sb-tx"><div class="sb-w" style="color:${N.col};">${N.w}</div><div class="sb-s">${N.lead}<br>${sub}</div></div>
-      <i class="ti ti-chevron-right sb-ar" style="color:${N.col};" aria-hidden="true"></i>`;
+/* ═══════════ RRHH · NAVEGACIÓN PROGRESIVA (ronda 09/09 · "criterios finales") ═══════════
+   VER → SELECCIONAR → ENTENDER → PROFUNDIZAR → ANALIZAR → ACTUAR.
+   Nivel 1: solo los tres niveles de riesgo. Nivel 2: únicamente lo del nivel elegido. Nivel 3: un
+   sector-turno o una variable. Cada nivel aparece cuando el usuario lo pide, cada número se puede
+   preguntar "¿cómo se obtuvo?", y ningún dato se repite sin una razón (comparación, evolución, distribución). */
+const RISK_META = {
+  elevado:    {w: 'Riesgo elevado',    e: '🔴', col: '#B91C1C', hex: '#DC2626', bg: '#FFF6F6', bor: '#F5B5B5', lead: 'Señal crítica sostenida. Requiere intervención.'},
+  intermedio: {w: 'Riesgo intermedio', e: '🟠', col: '#C2410C', hex: '#F97316', bg: '#FFF7ED', bor: '#FDBA74', lead: 'Señales que merecen seguimiento.'},
+  bajo:       {w: 'Riesgo bajo',       e: '🟢', col: '#15803D', hex: '#22C55E', bg: '#F2FBF7', bor: '#9FDCC4', lead: 'Sin señales relevantes. Mantener.'},
+};
+const RR = {nivel: null, combo: null, variable: null, scope: null, vista: null, expl: null, abiertos: {}, sup: null};
+function rrVista(){ return RR.vista || CFG().vista; }
+function rrExpl(){ return RR.expl || CFG().explicacion; }
+function rrSetVista(v){ RR.vista = v; renderResumen(); }
+function rrSetExpl(v){ RR.expl = v; rrRender(); }
+let ACC_PFX = 'x';   // cada pantalla fija su prefijo: los ids de acordeón son únicos en todo el documento
+function rrAcc(fid){ RR.abiertos[fid] = !RR.abiertos[fid]; const el = document.getElementById('acc-' + fid); if (el) el.classList.toggle('open', !!RR.abiertos[fid]); }
+/* acordeón: la respuesta a una pregunta, cerrada hasta que se la pide */
+function acc(id, q, sub, body){
+  const fid = ACC_PFX + '-' + id;
+  return `<div class="acc${RR.abiertos[fid] ? ' open' : ''}" id="acc-${fid}">
+    <button class="acc-h" onclick="rrAcc('${fid}')"><span style="flex:1;"><span class="ah-q">${q}</span>${sub ? '<span class="ah-s" style="display:block;">' + sub + '</span>' : ''}</span><i class="ti ti-chevron-right ah-ar" aria-hidden="true"></i></button>
+    <div class="acc-b">${body}</div></div>`;
+}
+function explChips(){
+  const e = rrExpl();
+  return `<div class="expl">${[['simple', 'Simple'], ['intermedio', 'Intermedio'], ['avanzado', 'Avanzado']].map(([k, l]) => `<button class="${e === k ? 'on' : ''}" onclick="rrSetExpl('${k}')">${l}</button>`).join('')}</div>`;
+}
+/* población y distribución de riesgo (§8): qué parte de los colaboradores está en cada nivel */
+function headFiltrado(f){
+  return DB.combos.filter(c => (f.area === 'Todas' || c.s === f.area) && (f.turno === 'Todos' || c.t === f.turno) && (!f.combos || f.combos.has(c.s + '|' + c.t))).reduce((a, c) => a + c.n, 0);
+}
+function riskDist(f){
+  const levels = riskLevels(f), total = headFiltrado(f);
+  const out = {elevado: {head: 0, combos: []}, intermedio: {head: 0, combos: []}, bajo: {head: 0, combos: []}};
+  let resp = 0, conDatos = 0;
+  levels.forEach(c => { out[c.nivel].head += c.head; out[c.nivel].combos.push(c); resp += c.checkins; conDatos += c.head; });
+  for (const k in out) out[k].pct = total ? Math.round(100 * out[k].head / total) : 0;
+  return Object.assign({total, resp, sinDatos: Math.max(0, total - conDatos), levels}, out);
+}
+function scopeFilters(){          // filtros del contexto actual (nivel o sector-turno) para el motor
+  const f = rfFilters();
+  if (RR.scope === 'sector' && RR.combo){ const p = RR.combo.split('|'); return {area: p[0], turno: p[1], desde: f.desde, hasta: f.hasta}; }
+  if (RR.scope === 'nivel' && RR.nivel){ const d = riskDist(f); return Object.assign({}, f, {combos: new Set(d[RR.nivel].combos.map(c => c.key))}); }
+  return f;
+}
+function scopeLabel(f){
+  if (RR.scope === 'sector' && RR.combo) return RR.combo.replace('|', ' · turno ').replace(/turno (\w)/, (m, c) => 'turno ' + c.toLowerCase());
+  if (RR.scope === 'nivel' && RR.nivel) return RISK_META[RR.nivel].e + ' ' + RISK_META[RR.nivel].w.toLowerCase();
+  return (f.area === 'Todas' ? 'todas las áreas' : f.area) + (f.turno !== 'Todos' ? ' · turno ' + f.turno.toLowerCase() : '');
+}
+function rrRender(){
+  const on = document.querySelector('.screen.on'); if (!on) return;
+  ({'s-rrhh': renderResumen, 's-rrhhnivel': renderNivel, 's-rrhhsector': renderSector, 's-rrhhvar': renderVar, 's-rrhhanalisis': renderAnalisis}[on.id] || function(){})();
+}
+/* ── series para "¿desde cuándo?" y "evolución" ── */
+function serieScore(f, dias){
+  const hasta = f.hasta, desde0 = new Date(hasta.getTime() - (dias - 1) * 86400000), ini = dISO('4-1');
+  const desde = desde0 < ini ? ini : desde0;
+  const agg = aggRange(Object.assign({}, f, {desde, hasta}));
+  return {mds: agg.mds, vals: agg.mds.map(md => { const c = agg.porDia[md]; return c && c[0] ? (c[1] / c[0] + c[2] / c[0] + (6 - c[3] / c[0])) / 3 : null; })};
+}
+function serieVar(k, f, dias){
+  const hasta = f.hasta, desde0 = new Date(hasta.getTime() - (dias - 1) * 86400000), ini = dISO('4-1');
+  const desde = desde0 < ini ? ini : desde0;
+  const fx = Object.assign({}, f, {desde, hasta});
+  const agg = aggRange(fx), mds = agg.mds;
+  if (k === 'bien' || k === 'vit' || k === 'mol'){
+    const i = {bien: 1, vit: 2, mol: 3}[k];
+    return {mds, vals: mds.map(md => { const c = agg.porDia[md]; return c && c[0] ? c[i] / c[0] : null; })};
   }
-  const box = document.getElementById('satDetalle');
-  if (!box) return;
-  box.style.display = SAT_OPEN ? 'block' : 'none';
-  if (!SAT_OPEN) return;
-  if (!e.W){
-    box.innerHTML = '<div class="card" style="text-align:center;color:var(--gr);font-size:11.5px;">Sin check-ins para los filtros elegidos. Ampliá el período o quitá filtros.</div>';
+  if (k === 'part'){ const p = partStats(fx); return {mds, vals: mds.map(md => p.total ? Math.round(100 * (p.porDia[md] || 0) / p.total) : null)}; }
+  const dd = {}; demStats(fx).sols.forEach(x => dd[x[0]] = (dd[x[0]] || 0) + (x[2] === 'prio' ? 2 : 1));
+  return {mds, vals: mds.map(md => dd[md] || 0)};
+}
+function barsSvg(vals, color, h, lo, hi){
+  h = h || 52; const n = vals.length || 1; const w = 300 / n;
+  const nums = vals.filter(v => v != null);
+  const mn = lo != null ? lo : (nums.length ? Math.min.apply(null, nums) : 0), mx = hi != null ? hi : (nums.length ? Math.max.apply(null, nums) : 1);
+  const rng = (mx - mn) || 1;
+  return `<svg class="spark" viewBox="0 0 300 ${h + 6}" preserveAspectRatio="none" style="height:${h + 6}px;" aria-hidden="true">` +
+    vals.map((v, i) => v == null ? `<rect x="${(i * w + 1).toFixed(1)}" y="${h - 2}" width="${Math.max(1, w - 2).toFixed(1)}" height="3" rx="1" fill="#E3E7EC"/>`
+      : `<rect x="${(i * w + 1).toFixed(1)}" y="${(h - Math.max(3, (h - 4) * (v - mn) / rng)).toFixed(1)}" width="${Math.max(1, w - 2).toFixed(1)}" height="${Math.max(3, (h - 4) * (v - mn) / rng).toFixed(1)}" rx="2" fill="${color}"/>`).join('') + '</svg>';
+}
+
+/* ═════════ NIVEL 1 · RESUMEN GENERAL ═════════ */
+function lvlCard(k, d){
+  const M = RISK_META[k], o = d[k];
+  return `<button class="lvl" style="border-color:${M.bor};background:${M.bg};" onclick="rrOpenNivel('${k}')">
+    <span class="lv-tx"><span class="lv-w" style="color:${M.col};">${M.e} ${M.w}</span><span class="lv-s">${o.head} de ${d.total} colaboradores · ${o.combos.length} sector-turno</span></span>
+    <span class="lv-p" style="color:${M.col};">${o.pct}%</span>
+    <i class="ti ti-chevron-right lv-ar" aria-hidden="true"></i></button>`;
+}
+function renderResumen(){
+  const box = document.getElementById('rrResumen'); if (!box) return;
+  const f = rfFilters(), d = riskDist(f), vista = rrVista();
+  const vc = document.getElementById('rrVista');
+  if (vc) vc.innerHTML = '<span style="font-size:9px;font-weight:800;color:var(--gr);letter-spacing:.5px;">VISTA</span>' +
+    [['direccion', 'Dirección'], ['rrhh', 'RRHH'], ['supervision', 'Supervisión']].map(([k, l]) => `<button class="chip${vista === k ? ' on' : ''}" style="padding:6px 11px;font-size:10px;" onclick="rrSetVista('${k}')">${l}</button>`).join('');
+  if (vista === 'supervision') return renderSupervision(f, d, box);
+  const ctx = `<div style="font-size:10px;color:var(--gr);margin:0 14px 12px;line-height:1.6;">${d.total} colaboradores · ${nDias(f)} días · ${d.resp} respuestas${d.sinDatos ? ' · <b>' + d.sinDatos + ' sin datos</b>' : ''} &nbsp;<button class="tzbtn" onclick="traza('dist')">¿Cómo se obtuvo?</button></div>`;
+  box.innerHTML = (d.resp ? ['elevado', 'intermedio', 'bajo'].map(k => lvlCard(k, d)).join('')
+      : '<div class="card" style="text-align:center;color:var(--gr);font-size:11.5px;">Sin check-ins para los filtros elegidos. Ampliá el período o quitá filtros.</div>') +
+    ctx + (vista === 'direccion' && d.resp ? conclusionEjecutiva(f, d) : '');
+  tzReg('dist', {f, d});
+}
+/* §21.1 · Dirección: situación, áreas críticas, tendencia, prioridad · sin detalle operativo */
+function conclusionEjecutiva(f, d){
+  const e = satEngine(f);
+  const dom = ['elevado', 'intermedio', 'bajo'].sort((a, b) => d[b].head - d[a].head)[0];
+  const crit = d.elevado.combos.map(c => c.s + ' · ' + c.t.toLowerCase());
+  const rec = satRecoList(e)[0];
+  return `<div class="sec" style="padding-top:2px;">Conclusión</div>
+    <div class="card" style="font-size:12px;color:var(--k);line-height:1.65;">
+      <b>Situación:</b> ${RISK_META[dom].e} la mayoría de la población (${d[dom].pct} %) está en <b>${RISK_META[dom].w.toLowerCase()}</b>; el SAT la lee como <b>${SAT_NIV[e.nivel].w.toLowerCase()}</b>.<br>
+      <b>Áreas críticas:</b> ${crit.length ? crit.join(', ') : 'ninguna con riesgo sostenido'}.<br>
+      <b>Tendencia:</b> ${e.camb.length ? e.camb.map(v => (v.inv ? '↑ ' : '↓ ') + v.lbl.toLowerCase()).join(', ') + ' respecto del período anterior' : 'sin cambios relevantes respecto del período anterior'}.<br>
+      <b>Prioridad:</b> ${rec ? rec.t : 'mantener el monitoreo'}.
+    </div>`;
+}
+/* §21.1 · Supervisión: información concreta de un sector, orientada a la acción */
+function renderSupervision(f, d, box){
+  if (!RR.sup) RR.sup = f.area !== 'Todas' ? f.area : DB.sectores[0];
+  const fc = {area: RR.sup, turno: 'Todos', desde: f.desde, hasta: f.hasta};
+  const lv = riskLevels(fc).sort((a, b) => ['Mañana', 'Tarde', 'Noche'].indexOf(a.t) - ['Mañana', 'Tarde', 'Noche'].indexOf(b.t));
+  const e = lv.length ? satEngine(fc) : null;
+  box.innerHTML = `<div class="chips" style="padding:0 14px 8px;">${DB.sectores.map(x => `<button class="chip${x === RR.sup ? ' on' : ''}" style="padding:6px 10px;font-size:10px;" onclick="RR.sup='${x}';renderResumen()">${x}</button>`).join('')}</div>` +
+    `<div class="sec" style="padding-top:2px;">${RR.sup} · por turno</div>` +
+    (lv.length ? lv.map(c => { const M = RISK_META[c.nivel]; return `<button class="pick" onclick="rrOpenSector('${c.key}')"><span class="pk-dot" style="background:${M.hex};"></span><span class="pk-t">Turno ${c.t.toLowerCase()}<small>${M.w} · ${c.head} colaboradores · ${c.checkins < CFG().umbrales.kAnon ? 'muestra chica' : 'estado ' + c.score.toFixed(2)}</small></span><i class="ti ti-chevron-right pk-ar" aria-hidden="true"></i></button>`; }).join('')
+      : '<div class="card" style="color:var(--gr);font-size:11.5px;text-align:center;">Sin check-ins de este sector en el período.</div>') +
+    (e ? `<div class="sec">¿Qué puedo hacer?</div><div class="card" style="padding:8px 13px 4px;">${satRecoList(e).slice(0, 3).map(r => `<div class="gline"><span class="gi">${r.esp ? '🎯' : '•'}</span><div><h5>${r.t}</h5><p>${r.d}</p></div></div>`).join('')}</div>` : '');
+}
+
+/* ═════════ NIVEL 2 · UN NIVEL DE RIESGO ═════════ */
+function rrOpenNivel(k){ RR.nivel = k; RR.scope = 'nivel'; RR.abiertos = {}; SAT_RECO = {}; rrhhTab('rrhhnivel', null); }
+const EXPL_NIVEL = {
+  elevado: {
+    simple: 'Hay al menos un sector-turno con una señal crítica que se viene repitiendo día tras día. No es un mal día: es una situación sostenida. Conviene intervenir.',
+    intermedio: 'Estos sector-turno llevan varios días seguidos con una variable crítica: emoción o energía muy bajas, o molestias físicas altas, en el promedio diario del grupo.',
+    avanzado: 'Racha ≥ {D} días corridos con una variable crítica en el promedio diario del sector-turno (emoción ≤ 2, energía ≤ 2 o molestias ≥ 4), medida hacia atrás desde el último día con datos. El nivel se asigna por persistencia, no por el promedio del período.',
+  },
+  intermedio: {
+    simple: 'Hay señales para seguir de cerca. Todavía no requieren intervención, pero no conviene perderlas de vista.',
+    intermedio: 'Estos sector-turno tuvieron días críticos sueltos o un estado general por debajo de {S} en el período. Merecen seguimiento semanal.',
+    avanzado: 'Al menos un día crítico en el rango sin llegar a la racha de riesgo elevado, o estado general promedio (emoción + energía + (6 − molestias)) / 3 por debajo de {S}.',
+  },
+  bajo: {
+    simple: 'Todo en orden en estos sectores. Mantener lo que se está haciendo.',
+    intermedio: 'Sin días críticos y con un estado general de {S} o más durante el período.',
+    avanzado: 'Sin días críticos en el rango y estado general promedio ≥ {S}. Con menos de {K} check-ins el detalle se oculta (anonimato).',
+  },
+};
+function explNivel(k){ const U = CFG().umbrales; return EXPL_NIVEL[k][rrExpl()].replace('{D}', U.elevadoDias).replace(/\{S\}/g, U.scoreIntermedio.toFixed(2).replace('.', ',')).replace('{K}', U.kAnon); }
+function varRow(v, onclick){
+  const col = !v.intensidad ? 'var(--gr)' : v.peor ? '#B91C1C' : '#15803D';
+  return `<button class="pick" onclick="${onclick}"><span style="font-size:16px;width:22px;text-align:center;">${v.ico}</span><span class="pk-t">${v.lbl}<small>${v.intensidad ? (v.peor ? 'empeora' : 'mejora') + ' · ' + SAT_INT_LBL[v.intensidad] : 'estable'} vs período anterior</small></span><span class="pk-v" style="color:${col};">${satFmt(v)}</span><i class="ti ti-chevron-right pk-ar" aria-hidden="true"></i></button>`;
+}
+function renderNivel(){
+  ACC_PFX = 'niv';
+  const k = RR.nivel || 'intermedio', M = RISK_META[k];
+  const f = rfFilters(), d = riskDist(f), o = d[k];
+  const h1 = document.getElementById('rrNivelH1'), p = document.getElementById('rrNivelP');
+  if (h1) h1.innerHTML = `<span style="color:${M.col};">${M.e} ${M.w}</span>`;
+  if (p) p.textContent = o.pct + ' % · ' + o.head + ' de ' + d.total + ' colaboradores · ' + fmtDia(f.desde) + ' – ' + fmtDia(f.hasta);
+  const box = document.getElementById('rrNivelBody'); if (!box) return;
+  const fs = Object.assign({}, f, {combos: new Set(o.combos.map(c => c.key))});
+  const e = o.combos.length ? satEngine(fs) : null;
+  tzReg('nivel', {f, d, k, e});
+  const sig = acc('sig', '¿Qué significa?', M.lead, explChips() + `<div style="font-size:12px;color:var(--k);line-height:1.6;">${explNivel(k)}</div>`);
+  if (!o.combos.length){
+    box.innerHTML = `<div class="card" style="text-align:center;color:var(--gr);font-size:11.5px;">Ningún sector-turno está en <b>${M.w.toLowerCase()}</b> con los filtros actuales.</div>` + sig +
+      acc('como', '¿Cómo se obtuvo este resultado?', 'datos · criterio · metodología', `<button class="tzbtn" onclick="traza('nivel')">Ver la trazabilidad</button> <button class="tzbtn" style="margin-left:6px;" onclick="rrhhTab('rrhhmet',null)">Datos y metodología</button>`);
     return;
   }
-
-  // 1 · ¿QUÉ ESTÁ CAMBIANDO?
-  const filas = e.vars.map(v => {
-    const col = !v.intensidad ? 'var(--gr)' : v.peor ? '#B91C1C' : '#15803D';
-    return `<div class="vchg"><span class="vi">${v.ico}</span>
-      <span class="vn">${v.lbl}<br><span style="font-weight:600;color:var(--gr);font-size:9.5px;">${v.sub}</span></span>
-      <span class="vv">${satFmt(v)}</span>
-      <span class="vd" style="color:${col};">${satFmtDelta(v)}<br><span style="font-weight:700;font-size:9px;color:var(--gr);">${v.intensidad ? SAT_INT_LBL[v.intensidad] : 'estable'}</span></span></div>`;
-  }).join('');
-  const camTxt = e.camb.length
-    ? e.camb.map(v => (v.inv ? '↑ ' : '↓ ') + v.lbl).join(' · ')
-    : 'No se detectan cambios relevantes: las variaciones están dentro de lo esperado.';
-
-  // 3 · ¿POR QUÉ?
-  const porque = satPorqueTxt(e).map(t => `<div style="display:flex;gap:8px;margin-bottom:7px;"><span style="color:${N.col};font-weight:800;">•</span><span style="font-size:11.5px;color:var(--k);line-height:1.55;">${t}</span></div>`).join('');
-
-  // 4 · RECOMENDACIÓN (tildable)
-  const recos = satRecoList(e);
-  const recoHtml = recos.map(r => `<button class="reco${SAT_RECO[r.t] ? ' on' : ''}" onclick="satPick('${r.t.replace(/'/g, '')}')">
-      <span class="rk">✓</span>
-      <span style="flex:1;"><h5>${r.esp ? '🎯 ' : ''}${r.t}</h5><p>${r.d}</p></span>
-    </button>`).join('');
-  const nSel = recos.filter(r => SAT_RECO[r.t]).length;   // solo cuentan las visibles con el filtro actual
-  const reeval = RECO_NIVEL[e.nivel].reeval;
+  const donde = o.combos.slice().sort((a, b) => a.score - b.score).map(c =>
+    `<button class="pick" onclick="rrOpenSector('${c.key}')"><span class="pk-dot" style="background:${M.hex};"></span><span class="pk-t">${c.s}<small>turno ${c.t.toLowerCase()} · ${c.head} colaboradores · ${c.checkins} respuestas${c.streak >= CFG().umbrales.elevadoDias ? ' · ' + c.streak + ' días críticos' : ''}</small></span><span class="pk-v">${c.checkins < CFG().umbrales.kAnon ? '🔒' : c.score.toFixed(2)}</span><i class="ti ti-chevron-right pk-ar" aria-hidden="true"></i></button>`).join('');
+  const vars = e.vars.map(v => varRow(v, `rrOpenVar('${v.k}','nivel')`)).join('');
+  const cambio = e.camb.length
+    ? `<div style="font-size:12px;font-weight:800;color:${M.col};margin-bottom:8px;">${e.camb.map(v => (v.inv ? '↑ ' : '↓ ') + v.lbl).join(' · ')}</div>` + satPorqueTxt(e).map(t => `<div style="display:flex;gap:8px;margin-bottom:6px;"><span style="color:${M.col};font-weight:800;">•</span><span style="font-size:11.5px;color:var(--k);line-height:1.55;">${t}</span></div>`).join('')
+    : `<div style="font-size:11.5px;color:var(--k);line-height:1.55;">${e.sinPrev ? 'No hay un período anterior comparable: elegí un rango más corto o más reciente.' : 'Sin cambios relevantes respecto de los ' + e.dias + ' días anteriores (' + fmtDia(e.fp.desde) + ' – ' + fmtDia(e.fp.hasta) + ').'}</div>`;
+  const D = CFG().evolucionDias, sc = serieScore(fs, D), nums = sc.vals.filter(v => v != null);
+  const desde = nums.length ? `<div style="font-size:11.5px;color:var(--k);line-height:1.55;margin-bottom:8px;">Estado general de este grupo, día por día, últimos ${sc.mds.length} días: de <b class="tz" onclick="traza('nivel')">${nums[0].toFixed(2)}</b> a <b class="tz" onclick="traza('nivel')">${nums[nums.length - 1].toFixed(2)}</b>.${e.camb.some(v => v.persistencia >= 2) ? ' El cambio se sostiene ' + Math.max.apply(null, e.camb.map(v => v.persistencia)) + ' mediciones consecutivas.' : ''}</div>` + barsSvg(sc.vals, M.hex, 52, 1, 5) + '<div style="font-size:9px;color:var(--gr);margin-top:4px;">Escala 1–5 · las rayitas grises son días sin datos.</div>' : '<div style="font-size:11.5px;color:var(--gr);">Sin serie suficiente.</div>';
+  box.innerHTML = sig +
+    acc('donde', '¿Dónde ocurre?', o.combos.length + ' sector-turno · tocá uno para profundizar', donde) +
+    acc('vars', '¿Qué variables participan?', 'Bienestar · Vitalidad · Molestia · Participación · Asistencia médica', vars) +
+    acc('cambio', '¿Qué está cambiando?', 'tendencia · persistencia · intensidad · concentración', cambio) +
+    acc('desde', '¿Desde cuándo?', 'evolución · últimos ' + D + ' días', desde) +
+    acc('hacer', '¿Qué puedo hacer?', RECO_NIVEL[e.nivel].tit, recoBlock(e, o.combos[0] ? o.combos[0].s : null)) +
+    acc('como', '¿Cómo se obtuvo este resultado?', 'datos · criterio · metodología', `<div style="font-size:11.5px;color:var(--k);line-height:1.55;margin-bottom:9px;">${o.head} colaboradores en ${o.combos.length} sector-turno · ${o.combos.reduce((a, c) => a + c.checkins, 0)} respuestas · ${fmtDia(f.desde)} – ${fmtDia(f.hasta)}.</div><button class="tzbtn" onclick="traza('nivel')">Ver la trazabilidad</button> <button class="tzbtn" style="margin-left:6px;" onclick="rrhhTab('rrhhmet',null)">Datos y metodología</button>`);
+}
+/* recomendaciones tildables + acción (reutiliza el circuito de la ronda 28/08) */
+function recoBlock(e, sectorDef){
+  const recos = satRecoList(e), nSel = recos.filter(r => SAT_RECO[r.t]).length;
   const RESPS = ['Área Médica', 'RRHH', 'Higiene y Seguridad', 'Supervisor'];
+  return recos.map(r => `<button class="reco${SAT_RECO[r.t] ? ' on' : ''}" onclick="satPick('${r.t.replace(/'/g, '')}')"><span class="rk">✓</span><span style="flex:1;"><h5>${r.esp ? '🎯 ' : ''}${r.t}</h5><p>${r.d}</p></span></button>`).join('') +
+    `<div style="font-size:9.5px;font-weight:800;color:var(--gr);letter-spacing:.5px;margin:8px 0 6px;">RESPONSABLE</div>
+    <div class="chips" style="padding:0 0 8px;">${RESPS.map(r => `<button class="chip${SAT_RESP === r ? ' on' : ''}" onclick="satResp('${r}')">${r}</button>`).join('')}</div>
+    <button class="btn btn-g" style="padding:11px;font-size:12.5px;" onclick="satRegistrar()"><i class="ti ti-clipboard-plus" aria-hidden="true"></i> Registrar acción${nSel ? ' (' + nSel + ')' : ''}</button>
+    <button class="btn btn-out" style="padding:11px;font-size:12.5px;margin-top:7px;" onclick="satReeval()"><i class="ti ti-calendar-check" aria-hidden="true"></i> Programar reevaluación${RECO_NIVEL[e.nivel].reeval ? ' · ' + RECO_NIVEL[e.nivel].reeval + ' días' : ''}</button>`;
+}
 
-  // 6 · acciones ya registradas del sector filtrado
-  const acc = allAcciones().filter(a => f.area === 'Todas' || a.sector === f.area);
-  const accHtml = acc.length ? acc.slice().reverse().slice(0, 8).map(a =>
-    `<div style="display:flex;align-items:center;gap:7px;margin-top:7px;">
-      <span style="flex:1;font-size:11px;color:var(--k);line-height:1.4;"><b>${a.tipo}</b> · ${a.sector}<br><span style="font-size:9.5px;color:var(--gr);">${a.f.replace('-', '/')} · ${a.resp}</span></span>
-      ${estChip(a.estado)}
-    </div>`).join('') : '<span style="font-size:11px;color:var(--gr);">Sin acciones registradas para este filtro.</span>';
-
-  box.innerHTML = `
-    <div class="qbox"><div class="qh"><span class="qn">1</span><h4>¿Qué está cambiando?</h4></div>
-      <div class="qb">
-        <div style="font-size:12.5px;font-weight:800;color:${N.col};line-height:1.4;margin-bottom:9px;">${camTxt}</div>
-        ${filas}
-        <div style="font-size:9.5px;color:var(--gr);line-height:1.45;margin-top:9px;">Comparado con los ${e.dias} días anteriores (${fmtDia(e.fp.desde)} – ${fmtDia(e.fp.hasta)}).</div>
+/* ═════════ NIVEL 3 · SECTOR · TURNO ═════════ */
+function rrOpenSector(key){ RR.combo = key; RR.scope = 'sector'; RR.abiertos = {}; SAT_RECO = {}; rrhhTab('rrhhsector', null); }
+function renderSector(){
+  ACC_PFX = 'sec';
+  const key = RR.combo; if (!key) return;
+  const p = key.split('|'), sName = p[0], tName = p[1];
+  const f = rfFilters(), fc = {area: sName, turno: tName, desde: f.desde, hasta: f.hasta};
+  const c = riskLevels(fc).find(x => x.key === key);
+  const M = RISK_META[c ? c.nivel : 'bajo'], U = CFG().umbrales;
+  const h1 = document.getElementById('rrSecH1'), pp = document.getElementById('rrSecP');
+  if (h1) h1.textContent = sName;
+  if (pp) pp.innerHTML = 'Turno ' + tName.toLowerCase() + ' · <b style="color:' + M.col + ';">' + M.e + ' ' + M.w + '</b> · ' + (c ? c.head : 0) + ' colaboradores';
+  const box = document.getElementById('rrSectorBody'); if (!box) return;
+  if (!c){ box.innerHTML = '<div class="card" style="text-align:center;color:var(--gr);font-size:11.5px;">Sin check-ins de este sector-turno en el período.</div>'; return; }
+  const e = satEngine(fc); tzReg('score', {f: fc, c, e});
+  const chico = c.checkins < U.kAnon;
+  const res = `<div class="card" style="border-color:${M.bor};background:${M.bg};">
+      <div style="display:flex;align-items:center;gap:13px;">
+        <div style="width:58px;height:58px;border-radius:18px;background:${M.hex};color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;">
+          <div class="tz" style="font-size:20px;font-weight:800;line-height:1;border-color:rgba(255,255,255,.7);" onclick="traza('score')">${chico ? '🔒' : c.score.toFixed(2)}</div><div style="font-size:8px;font-weight:700;opacity:.85;">de 5</div>
+        </div>
+        <div style="flex:1;font-size:11.5px;color:var(--k);line-height:1.5;">${chico ? 'Muestra chica: con menos de ' + U.kAnon + ' check-ins el promedio se oculta para proteger el anonimato.' : 'Estado general del período · ' + c.checkins + ' respuestas en ' + nDias(f) + ' días' + (c.streak >= U.elevadoDias ? ' · <b style="color:' + M.col + ';">' + c.streak + ' días corridos con una variable crítica</b>' : c.critDays ? ' · ' + c.critDays + ' día' + (c.critDays > 1 ? 's' : '') + ' crítico' + (c.critDays > 1 ? 's' : '') : '')}</div>
       </div>
-    </div>
+    </div>`;   // §3: las tres variables viven en "¿Qué variables participan?", no se repiten acá
+  const otros = riskLevels({area: sName, turno: 'Todos', desde: f.desde, hasta: f.hasta}).filter(x => x.key !== key);
+  const turnos = otros.length ? otros.map(x => { const N = RISK_META[x.nivel]; return `<button class="pick" onclick="rrOpenSector('${x.key}')"><span class="pk-dot" style="background:${N.hex};"></span><span class="pk-t">Turno ${x.t.toLowerCase()}<small>${N.w} · ${x.head} colaboradores</small></span><span class="pk-v">${x.checkins < U.kAnon ? '🔒' : x.score.toFixed(2)}</span><i class="ti ti-chevron-right pk-ar" aria-hidden="true"></i></button>`; }).join('') : '<div style="font-size:11.5px;color:var(--gr);">No hay otros turnos con datos en este sector.</div>';
+  const D = CFG().evolucionDias, sc = serieScore(fc, D), nums = sc.vals.filter(v => v != null);
+  const evo = nums.length > 1 ? `<div style="font-size:11.5px;color:var(--k);line-height:1.55;margin-bottom:8px;">De <b>${nums[0].toFixed(2)}</b> a <b>${nums[nums.length - 1].toFixed(2)}</b> en ${sc.mds.length} días.${c.streak >= U.elevadoDias ? ' Los últimos ' + c.streak + ' días con datos tienen una variable crítica.' : ''}</div>` + barsSvg(sc.vals, M.hex, 52, 1, 5) + '<div style="font-size:9px;color:var(--gr);margin-top:4px;">Escala 1–5 · rayitas grises = sin datos.</div>' : '<div style="font-size:11.5px;color:var(--gr);">Sin serie suficiente.</div>';
+  const cambio = e.camb.length ? satPorqueTxt(e).map(t => `<div style="display:flex;gap:8px;margin-bottom:6px;"><span style="color:${M.col};font-weight:800;">•</span><span style="font-size:11.5px;color:var(--k);line-height:1.55;">${t}</span></div>`).join('') : `<div style="font-size:11.5px;color:var(--k);line-height:1.55;">${e.sinPrev ? 'Sin período anterior comparable.' : 'Sin cambios relevantes respecto del período anterior.'}</div>`;
+  box.innerHTML = res +
+    acc('vars', '¿Qué variables participan?', 'tocá una para ver su evolución y distribución', e.vars.map(v => varRow(v, `rrOpenVar('${v.k}','sector')`)).join('')) +
+    acc('turnos', 'Otros turnos de ' + sName, otros.length + ' con datos', turnos) +
+    acc('evo', 'Evolución', 'últimos ' + D + ' días', evo) +
+    acc('cambio', '¿Qué está cambiando?', 'tendencia · persistencia · intensidad · concentración', cambio) +
+    acc('hacer', '¿Qué puedo hacer?', RECO_NIVEL[e.nivel].tit, recoBlock(e, sName)) +
+    acc('como', 'Datos utilizados y metodología', 'de dónde sale este resultado', `<div style="font-size:11.5px;color:var(--k);line-height:1.55;margin-bottom:9px;">${c.head} colaboradores · ${c.checkins} respuestas · ${fmtDia(f.desde)} – ${fmtDia(f.hasta)} · promedio diario del grupo, nunca registros individuales.</div><button class="tzbtn" onclick="traza('score')">Ver la trazabilidad</button> <button class="tzbtn" style="margin-left:6px;" onclick="rrhhTab('rrhhmet',null)">Datos y metodología</button>`);
+}
 
-    <div class="qbox"><div class="qh"><span class="qn">2</span><h4>¿Dónde está cambiando?</h4></div>
-      <div class="qb">
-        <div style="font-size:11.5px;color:var(--k);line-height:1.6;">${satDondeTxt(e)}</div>
-        ${e.levels.length ? '<div style="margin-top:10px;">' + e.levels.slice(0, 6).map(c => {
-          const cc = c.nivel === 'elevado' ? '#DC2626' : c.nivel === 'moderado' ? '#F59E0B' : '#22C55E';
-          const foco = SAT_FOCO === c.nivel;
-          return `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--lg);${foco ? 'background:' + cc + '11;border-radius:8px;padding-left:6px;' : ''}">
-            <span style="width:9px;height:9px;border-radius:50%;background:${cc};flex-shrink:0;"></span>
-            <span style="flex:1;font-size:11px;font-weight:700;color:var(--k);">${c.s} · ${c.t}</span>
-            <span style="font-size:10.5px;color:var(--gr);">${c.checkins < 5 ? '🔒' : c.score.toFixed(2)}${c.streak >= 7 ? ' · ' + c.streak + ' d' : ''}</span>
-          </div>`;
-        }).join('') + '</div>' : ''}
-      </div>
-    </div>
+/* ═════════ VARIABLE (§9) ═════════ */
+function rrOpenVar(k, scope){ RR.variable = k; if (scope) RR.scope = scope; RR.abiertos = {}; rrhhTab('rrhhvar', null); }
+const EXPL_VAR = {
+  bien: ['Cómo se siente la gente, en promedio, en una escala de 1 a 5.', 'Promedio de la pregunta de ánimo del check-in diario (1 = muy mal · 5 = muy bien) sobre todas las respuestas del grupo en el período.', 'Media ponderada por cantidad de respuestas de la variable "emoción" del check-in (codificación 1–5 del Excel). Días sin respuestas no promedian.'],
+  vit:  ['Cuánta energía tiene la gente, en promedio, de 1 a 5.', 'Promedio de la pregunta de energía del check-in (1 = muy baja · 5 = full).', 'Media ponderada de la variable "energía" (1–5). Crítica cuando el promedio diario del grupo es ≤ 2.'],
+  mol:  ['Cuánta molestia física reporta la gente. Acá más alto es peor.', 'Promedio de la molestia declarada (1 = sin molestia · 5 = muy intensa). Es la única variable donde subir es empeorar.', 'Media ponderada de "dolor" (1–5, invertida en el estado general como 6 − valor). Crítica cuando el promedio diario es ≥ 4.'],
+  part: ['Qué parte del grupo está contestando el check-in.', 'Colaboradores con al menos un check-in en el período, sobre el total del grupo filtrado.', 'Cobertura muestral: sin participación no hay señal que leer; por debajo del 40 % en un sector-turno los promedios pierden representatividad.'],
+  asis: ['Cuántos pedidos de atención médica hay por día.', 'Índice diario de demanda: cada pedido prioritario cuenta 2 y cada programado 1, dividido por los días del período.', 'Índice = (2·prioritarios + programados) / días. Se compara contra el período anterior; la intensidad exige un cambio absoluto mínimo para no reaccionar a un solo pedido en un área chica.'],
+};
+function renderVar(){
+  ACC_PFX = 'var';
+  const k = RR.variable || 'bien', V = SAT_VARS.find(v => v.k === k);
+  const f = scopeFilters(), e = satEngine(f), v = e.vars.find(x => x.k === k), U = CFG().umbrales;
+  const h1 = document.getElementById('rrVarH1'), pp = document.getElementById('rrVarP');
+  if (h1) h1.textContent = V.ico + ' ' + V.lbl;
+  if (pp) pp.textContent = capFirst(scopeLabel(f)) + ' · ' + fmtDia(f.desde) + ' – ' + fmtDia(f.hasta);
+  const box = document.getElementById('rrVarBody'); if (!box) return;
+  tzReg('var', {f, v, e, k});
+  const col = !v.intensidad ? 'var(--k)' : v.peor ? '#B91C1C' : '#15803D';
+  const chico = k !== 'part' && k !== 'asis' && e.W < U.kAnon;
+  const res = `<div class="card">
+      <div style="display:flex;align-items:center;gap:13px;">
+        <div style="flex-shrink:0;"><div class="tz" style="font-size:30px;font-weight:800;letter-spacing:-.8px;color:${col};display:inline-block;" onclick="traza('var')">${chico ? '🔒' : satFmt(v)}</div><div style="font-size:9px;font-weight:700;color:var(--gr);">${V.sub}</div></div>
+        <div style="flex:1;font-size:11.5px;color:var(--k);line-height:1.5;">${chico ? 'Menos de ' + U.kAnon + ' respuestas: el promedio se oculta.' : (v.delta == null ? 'Sin período anterior comparable.' : v.intensidad ? '<b style="color:' + col + ';">' + (v.peor ? 'Empeora' : 'Mejora') + '</b> ' + satFmtDelta(v) + ' respecto de los ' + e.dias + ' días anteriores (intensidad ' + SAT_INT_LBL[v.intensidad] + ').' : 'Estable respecto de los ' + e.dias + ' días anteriores.')}<br><span style="font-size:10px;color:var(--gr);">${k === 'part' ? e.part.resp + ' de ' + e.part.total + ' colaboradores' : k === 'asis' ? (e.dem.tot.prio + e.dem.tot.prog) + ' pedidos en el período' : e.W + ' respuestas · ' + e.part.resp + ' colaboradores'}</span></div>
+      </div></div>`;
+  const D = CFG().evolucionDias, sv = serieVar(k, f, D), nums = sv.vals.filter(x => x != null);
+  const lo = V.tipo === 'esc' ? 1 : 0, hi = V.tipo === 'esc' ? 5 : V.tipo === 'pct' ? 100 : null;
+  const evo = nums.length > 1 ? barsSvg(sv.vals, V.inv ? '#C2410C' : '#00A878', 52, lo, hi) + `<div style="font-size:9.5px;color:var(--gr);margin-top:4px;">Últimos ${sv.mds.length} días · de ${V.tipo === 'pct' ? nums[0] + ' %' : nums[0].toFixed(V.tipo === 'dem' ? 0 : 2)} a ${V.tipo === 'pct' ? nums[nums.length - 1] + ' %' : nums[nums.length - 1].toFixed(V.tipo === 'dem' ? 0 : 2)}${V.inv ? ' · más alto es peor' : ''}.</div>` : '<div style="font-size:11.5px;color:var(--gr);">Sin serie suficiente.</div>';
+  const senal = (t, txt) => `<div class="drrow"><span class="dk">${t}</span><span class="dv" style="text-align:right;max-width:190px;">${txt}</span></div>`;
+  const cambio = v.delta == null ? '<div style="font-size:11.5px;color:var(--gr);">Sin período anterior comparable.</div>' :
+    senal('📈 Tendencia', v.tendencia === 'empeora' ? 'evolución negativa' : v.tendencia === 'mejora' ? 'evolución positiva' : 'estable') +
+    senal('⏱ Persistencia', v.persistencia ? v.persistencia + ' medición' + (v.persistencia > 1 ? 'es' : '') + ' consecutiva' + (v.persistencia > 1 ? 's' : '') + ' peor que el período anterior' : 'no se sostiene') +
+    senal('📏 Intensidad', SAT_INT_LBL[v.intensidad] + (v.delta != null ? ' (' + satFmtDelta(v).replace(/<[^>]+>/g, '') + ')' : '')) +
+    `<div class="drrow" style="border:none;"><span class="dk">🎯 Concentración</span><span class="dv" style="text-align:right;max-width:190px;">${v.conc ? (v.conc.concentrada ? 'se concentra en ' + v.conc.s + ' · ' + v.conc.t.toLowerCase() + ' (' + Math.round(100 * v.conc.share) + ' %)' : 'repartida entre ' + v.conc.n + ' sector-turno') : (RR.scope === 'sector' ? 'ya estás mirando un solo sector-turno' : 'sin empeoramiento que concentrar')}</span></div>`;
+  let dist = '';
+  if (k === 'part'){
+    const pc = partPorCombo(f);
+    dist = pc.map(x => { const c2 = x.pct >= 70 ? '#22C55E' : x.pct >= 40 ? '#F97316' : '#DC2626'; return `<button class="pick" onclick="rrOpenSector('${x.s}|${x.t}')"><span class="pk-t">${x.s}<small>turno ${x.t.toLowerCase()} · ${x.resp} de ${x.total}</small></span><span style="width:70px;height:7px;border-radius:4px;background:var(--bg);overflow:hidden;flex-shrink:0;"><span style="display:block;height:100%;width:${Math.max(3, x.pct)}%;background:${c2};border-radius:4px;"></span></span><span class="pk-v" style="color:${c2};">${x.pct} %</span></button>`; }).join('') +
+      `<div style="margin-top:6px;"><button class="tzbtn" onclick="rrhhTab('rrhhuso',null)">Ver uso del sistema (adherencia y tiempos)</button></div>`;
+  } else if (k === 'asis'){
+    const dc = satDemPorCombo(f), ks = Object.keys(dc).sort((a, b) => (dc[b].prio * 2 + dc[b].prog) - (dc[a].prio * 2 + dc[a].prog));
+    dist = (ks.length ? ks.map(key => { const q = key.split('|'); return `<button class="pick" onclick="rrOpenSector('${key}')"><span class="pk-t">${q[0]}<small>turno ${q[1].toLowerCase()}</small></span><span class="pk-v"><span style="color:var(--rdd);">🔴 ${dc[key].prio}</span> &nbsp;<span style="color:var(--amd);">🟡 ${dc[key].prog}</span></span></button>`; }).join('') : '<div style="font-size:11.5px;color:var(--gr);">Sin pedidos en el período.</div>') +
+      `<div style="margin-top:6px;"><button class="tzbtn" onclick="rrhhTab('rrhhdem',null)">Ver demanda asistencial completa</button></div>`;
+  } else {
+    const idx = {bien: 1, vit: 2, mol: 3}[k], rows = [];
+    for (const key in e.agg.combos){ const c = e.agg.combos[key]; if (c[0]) rows.push({key, n: c[0], val: c[idx] / c[0]}); }
+    rows.sort((a, b) => V.inv ? b.val - a.val : a.val - b.val);
+    dist = rows.length ? rows.map(r => { const q = r.key.split('|'); const x = V.inv ? 6 - r.val : r.val; const c2 = x >= 3.8 ? '#22C55E' : x >= 3.2 ? '#F97316' : '#DC2626'; return `<button class="pick" onclick="rrOpenSector('${r.key}')"><span class="pk-dot" style="background:${c2};"></span><span class="pk-t">${q[0]}<small>turno ${q[1].toLowerCase()} · ${r.n} respuestas</small></span><span class="pk-v" style="color:${c2};">${r.n < U.kAnon ? '🔒' : r.val.toFixed(2)}</span><i class="ti ti-chevron-right pk-ar" aria-hidden="true"></i></button>`; }).join('') : '<div style="font-size:11.5px;color:var(--gr);">Sin datos.</div>';
+  }
+  box.innerHTML = res +
+    acc('sig', '¿Qué significa?', V.sub, explChips() + `<div style="font-size:12px;color:var(--k);line-height:1.6;">${EXPL_VAR[k][['simple', 'intermedio', 'avanzado'].indexOf(rrExpl())]}</div>`) +
+    acc('evo', 'Evolución', 'últimos ' + D + ' días', evo) +
+    acc('cambio', '¿Qué está cambiando?', 'tendencia · persistencia · intensidad · concentración', cambio) +
+    acc('dist', 'Distribución por sector y turno', 'dónde está mejor y dónde peor', dist) +
+    acc('como', '¿Cómo se obtuvo este resultado?', 'datos · fórmula · criterio', `<button class="tzbtn" onclick="traza('var')">Ver la trazabilidad</button> <button class="tzbtn" style="margin-left:6px;" onclick="rrhhTab('rrhhmet',null)">Datos y metodología</button>`);
+}
 
-    <div class="qbox"><div class="qh"><span class="qn">3</span><h4>¿Por qué podría estar cambiando?</h4></div>
-      <div class="qb">${porque}
-        <div style="background:${N.bg};border:1px solid ${N.bor};border-radius:12px;padding:10px 12px;font-size:11.5px;color:var(--k);line-height:1.6;margin-top:4px;">${satMensaje(e)}</div>
-      </div>
-    </div>
+/* ═════════ TRAZABILIDAD (§7) · "¿Cómo se obtuvo este resultado?" ═════════ */
+const TZ = {};
+function tzReg(id, ctx){ TZ[id] = ctx; }
+function tzRow(k, v){ return `<div class="gline" style="padding:8px 0;"><div style="width:96px;flex-shrink:0;font-size:9.5px;font-weight:800;color:var(--gr);letter-spacing:.4px;text-transform:uppercase;line-height:1.35;padding-top:2px;">${k}</div><div style="flex:1;font-size:11.5px;color:var(--k);line-height:1.55;">${v}</div></div>`; }
+function traza(id){
+  const c = TZ[id]; if (!c) return;
+  const U = CFG().umbrales, f = c.f;
+  const per = fmtDia(f.desde) + ' – ' + fmtDia(f.hasta) + ' (' + nDias(f) + ' días)';
+  const pob = (f.area === 'Todas' ? 'todas las áreas' : f.area) + (f.turno !== 'Todos' ? ' · turno ' + f.turno.toLowerCase() : '') + (f.combos ? ' · ' + f.combos.size + ' sector-turno del nivel' : '');
+  const fuente = 'Check-ins diarios de la base (' + DB.periodo + ', corte ' + DB.corte + ') + los cargados en esta demo. Promedios diarios por sector-turno; nunca registros individuales.';
+  let rows = '', tit = '';
+  if (id === 'dist'){
+    const d = c.d; tit = 'Distribución de riesgo';
+    rows = tzRow('Datos utilizados', fuente) + tzRow('Período', per) + tzRow('Población', d.total + ' colaboradores (' + pob + ')' + (d.sinDatos ? ' · ' + d.sinDatos + ' sin datos en el período' : '')) +
+      tzRow('Respuestas', d.resp + ' check-ins') + tzRow('Variables', 'Emoción · Energía · Molestias (1–5, codificación del check-in)') +
+      tzRow('Criterio', '<b>Elevado</b>: ≥ ' + U.elevadoDias + ' días corridos con una variable crítica (emoción ≤ 2, energía ≤ 2 o molestias ≥ 4) en el promedio diario del sector-turno.<br><b>Intermedio</b>: algún día crítico sin sostenerse, o estado general &lt; ' + U.scoreIntermedio.toFixed(2).replace('.', ',') + '.<br><b>Bajo</b>: el resto.') +
+      tzRow('Fórmula', '% de un nivel = colaboradores de los sector-turno en ese nivel ÷ colaboradores de la población filtrada. Elevado ' + d.elevado.head + ' · intermedio ' + d.intermedio.head + ' · bajo ' + d.bajo.head + ' sobre ' + d.total + '.') +
+      tzRow('Interpretación', 'Mide cuánta gente trabaja en grupos con señales, no cuántas personas están mal: el nivel es del sector-turno, no de la persona. Con menos de ' + U.kAnon + ' check-ins el detalle de un grupo se oculta.');
+  } else if (id === 'nivel'){
+    const d = c.d, o = d[c.k], M = RISK_META[c.k]; tit = M.e + ' ' + M.w;
+    rows = tzRow('Datos utilizados', fuente) + tzRow('Período', per) + tzRow('Población', o.head + ' de ' + d.total + ' colaboradores · ' + o.combos.length + ' sector-turno') +
+      tzRow('Respuestas', o.combos.reduce((a, x) => a + x.checkins, 0) + ' check-ins') + tzRow('Variables', 'Emoción · Energía · Molestias · Participación · Asistencia médica') +
+      tzRow('Criterio', explNivelAv(c.k)) + tzRow('Sector-turno', o.combos.map(x => x.s + ' · ' + x.t.toLowerCase() + (x.streak >= U.elevadoDias ? ' (' + x.streak + ' d)' : '')).join('<br>') || '—') +
+      tzRow('Metodología', 'Promedio diario por sector-turno; el nivel se decide por persistencia (racha) antes que por el promedio del período. Los cambios se comparan contra el período inmediatamente anterior, del mismo largo.') +
+      tzRow('Interpretación', M.lead + ' ' + EXPL_NIVEL[c.k].intermedio.replace(/\{S\}/g, U.scoreIntermedio.toFixed(2).replace('.', ',')).replace('{D}', U.elevadoDias));
+  } else if (id === 'score'){
+    const x = c.c, M = RISK_META[x.nivel]; tit = x.s + ' · turno ' + x.t.toLowerCase();
+    rows = tzRow('Datos utilizados', fuente) + tzRow('Período', per) + tzRow('Población', x.head + ' colaboradores del sector-turno') + tzRow('Respuestas', x.checkins + ' check-ins' + (x.checkins < U.kAnon ? ' (muestra chica: el promedio se oculta)' : '')) +
+      tzRow('Variables', 'Emoción ' + x.emo.toFixed(2) + ' · Energía ' + x.ener.toFixed(2) + ' · Molestias ' + x.dol.toFixed(2)) +
+      tzRow('Fórmula', 'Estado general = (emoción + energía + (6 − molestias)) ÷ 3 = <b>' + x.score.toFixed(2) + '</b>. Las tres pesan igual (33,33 %).') +
+      tzRow('Criterio', M.w + ': ' + explNivelAv(x.nivel) + (x.streak ? ' Racha actual: ' + x.streak + ' días.' : '') + (x.critDays ? ' Días críticos en el período: ' + x.critDays + '.' : '')) +
+      tzRow('Interpretación', 'De 1 a 5, más alto es mejor. ≥ 3,80 estable · 3,20–3,79 a observar · &lt; 3,20 en alerta. Es el promedio del grupo en el período, no un registro individual.');
+  } else if (id === 'var'){
+    const v = c.v, V = SAT_VARS.find(z => z.k === c.k), e = c.e; tit = V.ico + ' ' + V.lbl;
+    const form = {bien: 'Promedio ponderado de la variable emoción (1–5) sobre las respuestas del período.', vit: 'Promedio ponderado de la variable energía (1–5).', mol: 'Promedio ponderado de la variable molestia (1–5; más alto es peor).', part: 'Colaboradores con ≥ 1 check-in ÷ colaboradores del grupo = ' + e.part.resp + ' ÷ ' + e.part.total + '.', asis: '(2 × prioritarios + programados) ÷ días = (2 × ' + e.dem.tot.prio + ' + ' + e.dem.tot.prog + ') ÷ ' + e.dias + '.'}[c.k];
+    rows = tzRow('Datos utilizados', c.k === 'asis' ? 'Solicitudes de turno médico de la base + las cargadas en la demo (sin datos clínicos).' : fuente) + tzRow('Período', per + ' · comparado con ' + fmtDia(e.fp.desde) + ' – ' + fmtDia(e.fp.hasta)) +
+      tzRow('Población', pob + ' · ' + e.part.total + ' colaboradores') + tzRow('Respuestas', c.k === 'asis' ? (e.dem.tot.prio + e.dem.tot.prog) + ' pedidos' : e.W + ' check-ins') +
+      tzRow('Fórmula', form + ' Resultado: <b>' + satFmt(v) + '</b>' + (v.prev != null ? ' (antes ' + (V.tipo === 'pct' ? Math.round(v.prev) + ' %' : V.tipo === 'dem' ? v.prev.toFixed(1) + '/día' : v.prev.toFixed(2)) + ')' : '') + '.') +
+      tzRow('Señales', '<b>Intensidad</b>: magnitud del cambio contra umbrales por tipo de escala (' + SAT_UMBR[V.tipo].join(' / ') + ') → ' + SAT_INT_LBL[v.intensidad] + '.<br><b>Persistencia</b>: mediciones consecutivas, desde el final, peores que el promedio anterior → ' + v.persistencia + '.<br><b>Tendencia</b>: pendiente por mínimos cuadrados de la serie diaria → ' + v.tendencia + '.<br><b>Concentración</b>: parte del empeoramiento que carga el sector-turno más afectado → ' + (v.conc ? Math.round(100 * v.conc.share) + ' % en ' + v.conc.s + ' · ' + v.conc.t.toLowerCase() : 'n/a') + '.') +
+      tzRow('Interpretación', EXPL_VAR[c.k][2]);
+  } else if (id === 'dem'){
+    const d = c.d; tit = 'Demanda asistencial';
+    rows = tzRow('Datos utilizados', 'Solicitudes de turno médico (base + demo). Motivo declarado por el colaborador, sin diagnóstico.') + tzRow('Período', per) + tzRow('Población', pob) +
+      tzRow('Resultado', d.tot.prio + ' prioritarios · ' + d.tot.prog + ' programados') + tzRow('Criterio', 'Prioritario = pidió atención inmediata. Programado = turno con motivo. Asistencia = atendidos ÷ (atendidos + cancelados); los pendientes no cuentan.') +
+      tzRow('Interpretación', 'Volumen y motivo de la demanda, nunca datos clínicos ni quién pidió cada turno.');
+  }
+  const b = document.getElementById('trazaBody'); if (!b) return;
+  b.innerHTML = `<div style="font-size:9px;font-weight:800;letter-spacing:1.2px;color:var(--gd);">¿CÓMO SE OBTUVO ESTE RESULTADO?</div><div style="font-size:17px;font-weight:800;color:var(--k);margin:4px 0 6px;letter-spacing:-.3px;">${tit}</div>${rows}`;
+  hideAllOverlays(); document.getElementById('trazaWrap').classList.add('on');
+}
+function explNivelAv(k){ const U = CFG().umbrales; return EXPL_NIVEL[k].avanzado.replace('{D}', U.elevadoDias).replace(/\{S\}/g, U.scoreIntermedio.toFixed(2).replace('.', ',')).replace('{K}', U.kAnon); }
 
-    <div class="qbox"><div class="qh"><span class="qn">4</span><h4>Recomendación · ${RECO_NIVEL[e.nivel].tit}</h4></div>
-      <div class="qb">
-        <div style="font-size:10.5px;color:var(--gr);line-height:1.45;margin-bottom:10px;">Tildá la recomendación que se va a aplicar. Las marcadas con 🎯 salen de la variable que cambió.</div>
-        ${recoHtml}
-        ${reeval ? '<div style="font-size:11px;color:' + N.col + ';font-weight:800;margin-top:4px;">⏱ Reevaluación sugerida: ' + reeval + ' días.</div>' : ''}
-      </div>
-    </div>
+/* ═════════ DATOS Y METODOLOGÍA (pantalla · el último nivel) ═════════ */
+function renderMet(){
+  const box = document.getElementById('rrMetBody'); if (!box) return;
+  const U = CFG().umbrales;
+  let nLoc = 0; for (const d in V_LOCAL.checkins) nLoc += Object.keys(V_LOCAL.checkins[d]).length;
+  const sec = (t, body) => `<div class="sec">${t}</div><div class="card" style="font-size:11.5px;color:var(--k);line-height:1.65;">${body}</div>`;
+  box.innerHTML =
+    sec('Datos utilizados', `<b>Base de la empresa:</b> ${DB.totalEmpleados} colaboradores en ${DB.sectores.length} sectores y 3 turnos · check-ins diarios de ${DB.periodo} (corte ${DB.corte}) · ${DB.solsRaw.length} solicitudes médicas.<br><b>Cargado en la demo:</b> ${nLoc} check-ins y ${V_LOCAL.sols.length} solicitudes, fusionados al calcular cada pantalla.<br><b>Unidad de análisis:</b> el sector-turno. RRHH nunca ve un registro individual.`) +
+    sec('Variables', `<b>Del check-in (1–5):</b> emoción, energía, molestia física.<br><b>Derivadas:</b> participación (colaboradores con ≥ 1 check-in ÷ total) y asistencia médica (índice diario = 2·prioritarios + programados ÷ días).`) +
+    sec('Fórmulas y criterios', `<b>Estado general</b> = (emoción + energía + (6 − molestia)) ÷ 3, de 1 a 5.<br><b>Día crítico</b> = promedio diario del sector-turno con emoción ≤ 2, energía ≤ 2 o molestia ≥ 4.<br><b>Riesgo elevado</b> = ≥ ${U.elevadoDias} días corridos críticos (racha hasta el último día con datos; un hueco de más de 7 días la corta).<br><b>Riesgo intermedio</b> = algún día crítico sin racha, o estado general &lt; ${U.scoreIntermedio.toFixed(2).replace('.', ',')}.<br><b>Riesgo bajo</b> = el resto.<br><b>% de cada nivel</b> = colaboradores de los sector-turno en ese nivel ÷ colaboradores de la población filtrada.`) +
+    sec('Cómo se detecta un cambio', `Cada variable se compara contra el <b>período inmediatamente anterior, del mismo largo</b>. Cuatro señales: <b>intensidad</b> (magnitud del cambio, con umbrales por escala), <b>persistencia</b> (mediciones consecutivas peores que antes), <b>tendencia</b> (pendiente de la serie diaria) y <b>concentración</b> (cuánto del empeoramiento carga un solo sector-turno). PRIORIDAD = una variable con 3 señales o dos con 2, siempre con intensidad real; también si hay riesgo elevado sostenido. ATENCIÓN = alguna señal. ESTABLE = ninguna.`) +
+    sec('Anonimato y permisos', `Con menos de <b>${U.kAnon} check-ins</b> el detalle de un grupo se oculta (🔒). RRHH ve agregados por sector-turno; el Área Médica ve las solicitudes con su detalle clínico; cada colaborador ve solo lo suyo. Estos criterios se ajustan desde <b>Administrador → Configuración</b>, no en el código.`) +
+    sec('Cómo leerlo', `Un nivel de riesgo describe al <b>grupo</b>, no a las personas. Un promedio sin contexto puede engañar: por eso cada resultado muestra período, población y respuestas, y cada número se puede tocar para ver de dónde salió.`);
+}
 
-    <div class="qbox"><div class="qh"><span class="qn">5</span><h4>¿Qué debería hacer ahora?</h4></div>
-      <div class="qb">
-        <div style="font-size:11px;color:var(--gr);line-height:1.5;margin-bottom:10px;">${nSel ? '<b style="color:var(--k);">' + nSel + ' recomendación' + (nSel > 1 ? 'es' : '') + ' seleccionada' + (nSel > 1 ? 's' : '') + '.</b> Asigná responsable y registrala.' : 'Todavía no tildaste ninguna recomendación.'}</div>
-        <div style="font-size:9.5px;font-weight:800;color:var(--gr);letter-spacing:.5px;margin-bottom:6px;">ASIGNAR RESPONSABLE</div>
-        <div class="chips" style="padding:0 0 10px;">${RESPS.map(r => `<button class="chip${SAT_RESP === r ? ' on' : ''}" onclick="satResp('${r}')">${r}</button>`).join('')}</div>
-        <button class="btn btn-g" style="padding:12px;font-size:13px;" onclick="satRegistrar()"><i class="ti ti-clipboard-plus" aria-hidden="true"></i> Registrar acción</button>
-        <button class="btn btn-out" style="padding:12px;font-size:13px;margin-top:8px;" onclick="satReeval()"><i class="ti ti-calendar-check" aria-hidden="true"></i> Programar reevaluación</button>
-        <div style="font-size:9.5px;color:var(--gr);line-height:1.45;margin-top:10px;">Circuito completo: <b>detecta → ubica → explica → recomienda → actúa → mide</b>. La acción registrada queda en el historial del sector y vuelve al SAT en la próxima medición.</div>
-      </div>
-    </div>
+/* ═════════ SOLICITAR ANÁLISIS (§11) · y aprender de los pedidos (§12) ═════════ */
+const AN_OPTS = {
+  periodo: ['Últimos 7 días', 'Últimos 14 días', 'Últimos 30 días', 'Últimos 60 días', 'Últimos 90 días'],
+  periodoDias: [7, 14, 30, 60, 90],
+  variable: ['Todas', 'Bienestar', 'Vitalidad', 'Molestia', 'Participación', 'Asistencia médica'],
+  variableK: [null, 'bien', 'vit', 'mol', 'part', 'asis'],
+  indicador: ['Nivel de riesgo', 'Estado general', 'Tendencia', 'Participación', 'Demanda asistencial'],
+  grupo: ['Todos', '<30', '30-45', '>45'],
+  tipo: ['Evolución', 'Comparación', 'Concentración', 'Causas'],
+};
+function renderAnalisis(){
+  const fill = (id, opts) => { const e = document.getElementById(id); if (e && !e.options.length) e.innerHTML = opts.map(o => '<option>' + o + '</option>').join(''); };
+  fill('anArea', RF_OPTS.area); fill('anTurno', RF_OPTS.turno); fill('anPeriodo', AN_OPTS.periodo); fill('anVar', AN_OPTS.variable);
+  fill('anInd', AN_OPTS.indicador); fill('anGrupo', AN_OPTS.grupo); fill('anTipo', AN_OPTS.tipo);
+  const h = document.getElementById('anHist'); if (!h) return;
+  const lista = V_LOCAL.analisis.slice().reverse();
+  // §12 · los pedidos que se repiten son candidatos a reporte fijo
+  const frec = {}; V_LOCAL.analisis.forEach(a => { const key = a.req.variable + ' · ' + a.req.tipo; frec[key] = (frec[key] || 0) + 1; });
+  const rep = Object.keys(frec).filter(k => frec[k] >= 2).sort((a, b) => frec[b] - frec[a]);
+  h.innerHTML = (rep.length ? `<div class="sec">Requerimientos frecuentes</div><div class="card cg" style="font-size:11.5px;color:#0A5A43;line-height:1.55;">${rep.map(k => '<b>' + k + '</b> se pidió ' + frec[k] + ' veces → candidato a convertirse en un reporte fijo o un filtro nuevo.').join('<br>')}<br><span style="opacity:.8;">La plataforma incorpora estos reportes por configuración, sin reconstruirse.</span></div>` : '') +
+    (lista.length ? `<div class="sec">Análisis solicitados</div><div class="card" style="padding:4px 13px;">${lista.slice(0, 6).map((a, i) => `<div class="gline" style="cursor:pointer;" onclick="verAnalisis(${V_LOCAL.analisis.length - 1 - i})"><span class="gi">🔎</span><div style="flex:1;"><h5>${a.titulo}</h5><p>${a.f.replace('-', '/')} · ${a.req.area} · ${a.req.turno} · ${a.req.periodo}</p></div><i class="ti ti-chevron-right" style="color:#C8D0D8;" aria-hidden="true"></i></div>`).join('')}</div>` : '');
+}
+function leerReq(){
+  const g = id => { const e = document.getElementById(id); return e ? e.value : ''; };
+  return {area: g('anArea') || 'Todas', turno: g('anTurno') || 'Todos', periodo: g('anPeriodo') || AN_OPTS.periodo[0], variable: g('anVar') || 'Todas', indicador: g('anInd'), grupo: g('anGrupo') || 'Todos', tipo: g('anTipo') || 'Evolución', texto: (g('anTexto') || '').trim()};
+}
+function verAnalisis(i){ const a = V_LOCAL.analisis[i]; if (!a) return; ['anArea', 'anTurno', 'anPeriodo', 'anVar', 'anInd', 'anGrupo', 'anTipo'].forEach((id, j) => { const e = document.getElementById(id); if (e) e.value = a.req[['area', 'turno', 'periodo', 'variable', 'indicador', 'grupo', 'tipo'][j]]; }); const t = document.getElementById('anTexto'); if (t) t.value = a.req.texto; generarAnalisis(true); }
+function generarAnalisis(sinGuardar){
+  const req = leerReq();
+  const dias = AN_OPTS.periodoDias[AN_OPTS.periodo.indexOf(req.periodo)] || 7;
+  const hasta = lastDataDate(); hasta.setHours(12, 0, 0, 0);
+  const desde = new Date(hasta.getTime() - (dias - 1) * 86400000); desde.setHours(0, 0, 0, 0);
+  const f = {area: req.area, turno: req.turno, desde, hasta};
+  const e = satEngine(f), d = riskDist(f), N = SAT_NIV[e.nivel];
+  const vk = AN_OPTS.variableK[AN_OPTS.variable.indexOf(req.variable)];
+  const vars = vk ? e.vars.filter(v => v.k === vk) : e.vars;
+  const titulo = req.texto || ('Análisis de ' + req.variable.toLowerCase() + ' · ' + (req.area === 'Todas' ? 'todas las áreas' : req.area) + (req.turno !== 'Todos' ? ' · turno ' + req.turno.toLowerCase() : '') + ' · ' + req.periodo.toLowerCase());
+  tzReg('an', {f, d, k: 'intermedio', e});
+  const bloque = (n, q, body) => `<div class="qbox"><div class="qh"><span class="qn">${n}</span><h4>${q}</h4></div><div class="qb">${body}</div></div>`;
+  // 1 · resumen
+  const resumen = `<div style="font-size:12.5px;font-weight:800;color:${N.col};margin-bottom:6px;">${N.e} ${N.w} · ${d.elevado.pct} % elevado · ${d.intermedio.pct} % intermedio · ${d.bajo.pct} % bajo</div><div style="font-size:11.5px;color:var(--k);line-height:1.55;">${d.total} colaboradores · ${d.resp} respuestas · ${fmtDia(f.desde)} – ${fmtDia(f.hasta)}${req.grupo !== 'Todos' ? ' · grupo etario ' + req.grupo + ' (aplica a la demanda asistencial; el bienestar se agrega por sector y turno)' : ''}.</div>`;
+  // 2 · qué cambió
+  const cambio = e.sinPrev ? '<div style="font-size:11.5px;color:var(--gr);">Sin período anterior comparable.</div>' : vars.map(v => `<div class="vchg"><span class="vi">${v.ico}</span><span class="vn">${v.lbl}</span><span class="vv">${satFmt(v)}</span><span class="vd" style="color:${!v.intensidad ? 'var(--gr)' : v.peor ? '#B91C1C' : '#15803D'};">${satFmtDelta(v)}<br><span style="font-weight:700;font-size:9px;color:var(--gr);">${v.intensidad ? SAT_INT_LBL[v.intensidad] + ' · p' + v.persistencia : 'estable'}</span></span></div>`).join('');
+  // 3 · dónde (según tipo)
+  let donde = satDondeTxt(e);
+  if (req.tipo === 'Concentración' || req.tipo === 'Comparación'){
+    const rows = riskLevels(f).sort((a, b) => a.score - b.score).slice(0, 6);
+    donde += '<div style="margin-top:9px;">' + rows.map(c => { const M = RISK_META[c.nivel]; return `<div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--lg);"><span style="width:8px;height:8px;border-radius:50%;background:${M.hex};"></span><span style="flex:1;font-size:11px;font-weight:700;color:var(--k);">${c.s} · ${c.t.toLowerCase()}</span><span style="font-size:10.5px;color:var(--gr);">${c.checkins < CFG().umbrales.kAnon ? '🔒' : c.score.toFixed(2)}</span></div>`; }).join('') + '</div>';
+  }
+  if (req.tipo === 'Comparación' && req.area !== 'Todas'){
+    const eT = satEngine({area: 'Todas', turno: 'Todos', desde, hasta});
+    donde += '<div style="font-size:11.5px;color:var(--k);line-height:1.55;margin-top:9px;"><b>Contra toda la empresa:</b> ' + vars.map(v => { const t = eT.vars.find(x => x.k === v.k); return v.lbl.toLowerCase() + ' ' + satFmt(v) + ' vs ' + satFmt(t); }).join(' · ') + '.</div>';
+  }
+  // 4 · desde cuándo
+  const D = req.tipo === 'Evolución' ? Math.max(dias, 60) : dias;
+  const sv = vk ? serieVar(vk, f, D) : serieScore(f, D), nums = sv.vals.filter(x => x != null);
+  const Vv = vk ? SAT_VARS.find(z => z.k === vk) : null;
+  const desdeH = nums.length > 1 ? barsSvg(sv.vals, Vv && Vv.inv ? '#C2410C' : '#00A878', 48, Vv ? (Vv.tipo === 'esc' ? 1 : 0) : 1, Vv ? (Vv.tipo === 'esc' ? 5 : Vv.tipo === 'pct' ? 100 : null) : 5) + `<div style="font-size:9.5px;color:var(--gr);margin-top:4px;">${vk ? Vv.lbl : 'Estado general'} · últimos ${sv.mds.length} días.${vars.some(v => v.persistencia >= 2) ? ' El cambio se sostiene ' + Math.max.apply(null, vars.map(v => v.persistencia)) + ' mediciones.' : ''}</div>` : '<div style="font-size:11.5px;color:var(--gr);">Sin serie suficiente.</div>';
+  // 5 · por qué (+ causas de la demanda si se pidió)
+  let porque = satPorqueTxt(e).map(t => `<div style="display:flex;gap:8px;margin-bottom:6px;"><span style="color:${N.col};font-weight:800;">•</span><span style="font-size:11.5px;color:var(--k);line-height:1.55;">${t}</span></div>`).join('');
+  if (req.tipo === 'Causas' || vk === 'asis'){
+    const ds = demStats(Object.assign({}, f, {grupo: req.grupo})), ks = Object.keys(ds.motivos).sort((a, b) => ds.motivos[b] - ds.motivos[a]);
+    porque += '<div style="font-size:11.5px;color:var(--k);line-height:1.55;margin-top:6px;"><b>Causas de la demanda programada:</b> ' + (ks.length ? ks.map(k => k + ' (' + ds.motivos[k] + ')').join(' · ') : 'sin pedidos programados') + '.</div>';
+  }
+  // 6 · recomendación
+  const recos = satRecoList(e).slice(0, 3).map(r => `<div class="gline"><span class="gi">${r.esp ? '🎯' : '•'}</span><div><h5>${r.t}</h5><p>${r.d}</p></div></div>`).join('');
+  const out = document.getElementById('anResult');
+  if (out) out.innerHTML = `<div class="sec" style="padding-top:12px;">Análisis</div>
+    <div class="card cd" style="padding:15px 16px;"><div style="font-size:9px;font-weight:800;letter-spacing:1.2px;opacity:.85;color:#fff;">VETA+ · ANÁLISIS SOLICITADO</div><div style="font-size:14.5px;font-weight:800;color:#fff;line-height:1.3;margin-top:5px;">${titulo}</div><div style="font-size:10.5px;color:rgba(255,255,255,.85);margin-top:5px;">${req.tipo} · ${req.indicador} · ${req.periodo.toLowerCase()}</div></div>` +
+    bloque(1, '¿Qué está pasando?', resumen) + bloque(2, '¿Qué está cambiando?', cambio) + bloque(3, '¿Dónde?', '<div style="font-size:11.5px;color:var(--k);line-height:1.6;">' + donde + '</div>') +
+    bloque(4, '¿Desde cuándo?', desdeH) + bloque(5, '¿Por qué podría estar ocurriendo?', porque) + bloque(6, '¿Qué conviene hacer?', recos) +
+    bloque(7, '¿De dónde sale este resultado?', `<div style="font-size:11.5px;color:var(--k);line-height:1.55;margin-bottom:8px;">Población ${d.total} · respuestas ${d.resp} · período ${fmtDia(f.desde)} – ${fmtDia(f.hasta)} · comparado con ${fmtDia(e.fp.desde)} – ${fmtDia(e.fp.hasta)}.</div><button class="tzbtn" onclick="traza('an')">¿Cómo se obtuvo?</button> <button class="tzbtn" style="margin-left:6px;" onclick="rrhhTab('rrhhmet',null)">Datos y metodología</button>`);
+  if (!sinGuardar){
+    V_LOCAL.analisis.push({f: mdOf(new Date()), req, titulo}); saveLocal(); haptic(12);
+    showBanner('🔎 Análisis generado y guardado en el historial');
+  }
+  renderAnalisis();
+  const r = document.getElementById('anResult'); if (r) r.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
 
-    <div class="qbox"><div class="qh"><span class="qn">6</span><h4>Acciones registradas · ${f.area === 'Todas' ? 'todas las áreas' : f.area}</h4></div>
-      <div class="qb">${accHtml}
-        <div style="font-size:9px;color:var(--gr);margin-top:9px;line-height:1.45;">Estados: pendiente · revisión · intervención · seguimiento · resuelta. Es el registro histórico del área filtrada, sin recorte por fecha.</div>
-      </div>
-    </div>`;
+/* ═════════ CONFIGURACIÓN (Admin · §13 · §21.5) ═════════ */
+function renderCfg(){
+  const box = document.getElementById('cfgBody'); if (!box) return;
+  const c = CFG();
+  const sw = (path, on, t, sub) => `<div class="cfg-row"><div class="cr-t">${t}<small>${sub}</small></div><button class="sw${on ? ' on' : ''}" onclick="cfgSet('${path}', ${!on}); renderCfg(); showBanner('⚙️ Guardado · se aplica al volver a entrar como RRHH')" aria-label="${t}"></button></div>`;
+  const chips = (path, opts, cur) => `<div class="chips" style="padding:6px 0 2px;">${opts.map(([k, l]) => `<button class="chip${cur === k ? ' on' : ''}" style="padding:6px 11px;font-size:10px;" onclick="cfgSet('${path}', '${k}'); renderCfg(); showBanner('⚙️ Guardado')">${l}</button>`).join('')}</div>`;
+  const num = (path, val, t, sub, step) => `<div class="cfg-row"><div class="cr-t">${t}<small>${sub}</small></div><input type="number" step="${step || 1}" value="${val}" style="width:64px;padding:7px 8px;border:1.5px solid var(--lg);border-radius:10px;font-family:var(--fn);font-weight:800;font-size:12px;text-align:center;" onchange="cfgSet('${path}', parseFloat(this.value) || ${val}); renderCfg(); showBanner('⚙️ Guardado')"></div>`;
+  const M = [['resumen', 'Resumen general', 'los tres niveles de riesgo y la navegación por niveles'], ['analizar', 'Solicitar análisis', 'análisis a medida sobre la información disponible'], ['demanda', 'Demanda asistencial', 'prioritarios / programados y causas'], ['cargar', 'Cargar contenidos', 'notificaciones, comunicaciones, premios y biblioteca'], ['calendario', 'Calendario', 'demanda por día'], ['reconocimientos', 'Reconocimientos', 'refuerzo positivo por equipo']];
+  box.innerHTML = `<div class="card cg" style="font-size:11.5px;color:#0A5A43;line-height:1.55;">La plataforma se adapta por configuración, no por código: módulos, vistas, nivel de explicación y criterios del riesgo. Lo que cambies acá queda guardado en esta demo.</div>
+    <div class="sec">Módulos de RRHH</div><div class="card" style="padding:4px 13px;">${M.map(([k, t, sb]) => sw('modulos.rrhh.' + k, c.modulos.rrhh[k], t, sb)).join('')}</div>
+    <div class="sec">Vista por defecto de RRHH (§21.1 · jerarquía)</div><div class="card" style="padding:8px 13px;"><div style="font-size:11px;color:var(--gr);line-height:1.5;">Misma información, distinta presentación: Dirección ve situación y conclusiones; RRHH profundiza; Supervisión ve su sector y qué hacer.</div>${chips('vista', [['direccion', 'Dirección'], ['rrhh', 'RRHH'], ['supervision', 'Supervisión']], c.vista)}</div>
+    <div class="sec">Nivel de explicación por defecto (§21.2)</div><div class="card" style="padding:8px 13px;"><div style="font-size:11px;color:var(--gr);line-height:1.5;">Un mismo resultado explicado en tres profundidades. El usuario puede cambiarlo en pantalla.</div>${chips('explicacion', [['simple', 'Simple'], ['intermedio', 'Intermedio'], ['avanzado', 'Avanzado']], c.explicacion)}</div>
+    <div class="sec">Criterios del nivel de riesgo</div><div class="card" style="padding:4px 13px;">${num('umbrales.elevadoDias', c.umbrales.elevadoDias, 'Días para riesgo elevado', 'días corridos con una variable crítica')}${num('umbrales.scoreIntermedio', c.umbrales.scoreIntermedio, 'Estado general mínimo', 'por debajo → riesgo intermedio (1–5)', 0.05)}${num('umbrales.kAnon', c.umbrales.kAnon, 'Anonimato (k)', 'con menos check-ins el detalle se oculta')}${num('evolucionDias', c.evolucionDias, 'Ventana de evolución', 'días que muestran las evoluciones')}</div>
+    <div style="margin:2px 14px 14px;"><button class="btn btn-out" style="padding:11px;font-size:12.5px;" onclick="V_LOCAL.cfg = {}; saveLocal(); renderCfg(); showBanner('↺ Configuración restablecida')"><i class="ti ti-rotate" aria-hidden="true"></i> Restablecer valores por defecto</button></div>`;
 }
 
 let usoSel = 'Todos';   // sector elegido en "Uso del sistema" (se perdió al recortar el SAT viejo)
@@ -3716,10 +3966,12 @@ function renderDem(){
           <div style="font-size:9.5px;color:var(--gr);line-height:1.45;margin-top:10px;">La causa la elige el colaborador entre las opciones del pedido de turno. No hay diagnóstico ni texto libre.</div>
         </div></div>`;
     }
+    tzReg('dem', {f, d});
     box.innerHTML = `<div class="card" style="margin-bottom:10px;">
         <div class="drrow"><span class="dk">📅 Rango</span><span class="dv">${fmtDia(f.desde)} – ${fmtDia(f.hasta)} (${dias} días)</span></div>
         <div class="drrow"><span class="dk">📍 Área · turno</span><span class="dv" style="text-align:right;max-width:170px;">${f.area === 'Todas' ? 'Todas las áreas' : f.area}${f.turno !== 'Todos' ? ' · ' + f.turno : ''}</span></div>
         <div class="drrow" style="border:none;"><span class="dk">📈 Tendencia vs rango anterior</span><span class="dv" style="color:${tendCol};">${tendTxt}</span></div>
+        <div style="padding-top:9px;"><button class="tzbtn" onclick="traza('dem')">¿Cómo se obtuvo?</button></div>
       </div>` + det;
   }
   const asistBox = document.getElementById('demAsist');
@@ -4046,14 +4298,15 @@ function renderAdminDb(){
 
 /* ── ADMIN · usuario demo + nav + visor de base de datos ── */
 const ADMIN_USER = {dni: '30000001', nombre: 'Andrés', apellido: 'Castro', cargo: 'Administrador Veta+'};
-const ADMIN_TABS = ['admindata', 'admin'];
+const ADMIN_TABS = ['admindata', 'admin', 'adminconf'];
 function buildAdminNav(){
   const nav = document.getElementById('mainNav'); nav.style.display = 'flex';
   nav.classList.remove('compact', 'five');
   nav.innerHTML = `
     <button class="nb" style="flex:none;padding:4px 14px;" onclick="goRole()" aria-label="Salir"><i class="ti ti-arrow-left" aria-hidden="true"></i>Salir</button>
     <button class="nb on" onclick="adminTab('admindata',this)" aria-label="Base de datos"><i class="ti ti-database" aria-hidden="true"></i>Base de datos</button>
-    <button class="nb" onclick="adminTab('admin',this)" aria-label="Instancias por empresa"><i class="ti ti-stack-2" aria-hidden="true"></i>Instancias</button>`;
+    <button class="nb" onclick="adminTab('admin',this)" aria-label="Instancias por empresa"><i class="ti ti-stack-2" aria-hidden="true"></i>Instancias</button>
+    <button class="nb" onclick="adminTab('adminconf',this)" aria-label="Configuración"><i class="ti ti-settings" aria-hidden="true"></i>Configuración</button>`;
 }
 function adminTab(id, btn){
   showScreen(id);
@@ -4063,6 +4316,7 @@ function adminTab(id, btn){
   else { const idx = ADMIN_TABS.indexOf(id); if (idx >= 0 && tabs[idx + 1]) tabs[idx + 1].classList.add('on'); }
   if (id === 'admindata') renderAdminData();
   if (id === 'admin') renderAdminDb();
+  if (id === 'adminconf') renderCfg();
   hideAllOverlays();
 }
 function renderAdminData(){
@@ -4117,7 +4371,7 @@ function adminExport(){
   showBanner('⬇ Descargando veta_datos_demo.json');
 }
 function adminClear(){
-  V_LOCAL.checkins = {}; V_LOCAL.sols = []; V_LOCAL.acciones = []; V_LOCAL.ckdone = {}; V_LOCAL.pausa = {};
+  V_LOCAL.checkins = {}; V_LOCAL.sols = []; V_LOCAL.acciones = []; V_LOCAL.ckdone = {}; V_LOCAL.pausa = {}; V_LOCAL.analisis = []; V_LOCAL.cfg = {};
   saveLocal();
   renderAdminData();
   showBanner('🗑 Datos de la demo vaciados · la app queda como recién instalada');
@@ -4284,10 +4538,11 @@ function renderMedico(){
   if (btns) btns.innerHTML = `
     <button class="riskbtn" style="background:${medSel === 'prio' ? '#DC2626' : '#FDEDED'};color:${medSel === 'prio' ? '#fff' : 'var(--rdd)'};border:1.5px solid #F5B5B5;" onclick="medPick('prio')">🔴 PRIORITARIO<b>${by('prio').length}</b><small>tocá para el detalle</small></button>
     <button class="riskbtn" style="background:${medSel === 'prog' ? '#D9860B' : '#FFF8E8'};color:${medSel === 'prog' ? '#fff' : 'var(--amd)'};border:1.5px solid #F5D58A;" onclick="medPick('prog')">🟡 PROGRAMADO<b>${by('prog').length}</b><small>tocá para las causas</small></button>`;
+  tzReg('dem', {f, d: {tot: {prio: by('prio').length, prog: by('prog').length}}});
 
   const box = document.getElementById('medDet');
   if (box){
-    if (!medSel) box.innerHTML = '<div class="card" style="text-align:center;color:var(--gr);font-size:11.5px;">Tocá <b>Prioritario</b> o <b>Programado</b> para abrir el detalle.</div>';
+    if (!medSel) box.innerHTML = '<div class="card" style="text-align:center;color:var(--gr);font-size:11.5px;">Tocá <b>Prioritario</b> o <b>Programado</b> para abrir el detalle. &nbsp;<button class="tzbtn" onclick="traza(\'dem\')">¿Cómo se obtuvo?</button></div>';
     else if (medSel === 'prio'){
       const ps = by('prio').sort((a, b) => ((a[4] === 'Pendiente' ? 0 : 1) - (b[4] === 'Pendiente' ? 0 : 1)) || (dISO(b[0]) - dISO(a[0])));
       const por = {};
@@ -6025,6 +6280,7 @@ makeDismissable('bannerWrap', () => closeBanner());
 makeDismissable('turnoWrap', () => hideTurno());
 makeDismissable('pausaWrap', () => hidePausa());
 makeDismissable('alarmWrap', () => { hideAllOverlays(); nav('home', null); showNav(true); });
+makeDismissable('trazaWrap', () => hideAllOverlays());
 
 updateClock();
 setInterval(updateClock, 15000);
